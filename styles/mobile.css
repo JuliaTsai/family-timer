@@ -181,9 +181,9 @@
   .dial-progress-summary { margin-top: 4cqw; gap: 5px; }
   .progress-text { font-size: 12px; letter-spacing: .06em; }
 
-  /* 進度描邊：小盤面上原 2.8 太細，加粗到約 4px */
-  .dial-track { stroke-width: 2.5; }
-  .dial-progress { stroke-width: 7; }
+  /* 進度描邊：路徑座標＝實際像素（dial-shape.js），約 4.5px 粗 */
+  .dial-track { stroke-width: 1.6; }
+  .dial-progress { stroke-width: 4.5; }
 
   /* 超時：盤面本身轉暖紅，不只是邊框 */
   .app[data-mode="over"] .dial-plate { background: var(--over-halo); }

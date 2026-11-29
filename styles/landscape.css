@@ -65,8 +65,8 @@
   .mobile-num-btn { min-height: 44px; }
 
   /* ===== 計時進行中（含暫停、超時）：倒數盤滿版，名單收起，結束後才回到雙欄 =====
-     盤面改為隨螢幕拉伸的圓角矩形（約佔畫面 8 成），描邊以 non-scaling-stroke 維持粗細，
-     圓角 24.7% 與 SVG 路徑比例一致；字級同時參考盤面寬（cqw）與高（cqh）避免溢出。 */
+     盤面改為隨螢幕拉伸的圓角矩形（約佔畫面 8 成），外框路徑由 dial-shape.js 依實際寬高重算，
+     圓角＝短邊 25%（--dial-r）；字級同時參考盤面寬（cqw）與高（cqh）避免溢出。 */
   .app:not([data-mode="idle"]) .timer-view { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
   .app:not([data-mode="idle"]) .timer-topbar { min-height: 32px; }
   .app:not([data-mode="idle"]) .course-pill { height: 24px; font-size: 13px; }
@@ -86,10 +86,8 @@
   }
   .app:not([data-mode="idle"]) .dial-plate {
     container-type: size;
-    border-radius: 24.7%;
+    border-radius: var(--dial-r, 25%);
   }
-  .app:not([data-mode="idle"]) .dial-track,
-  .app:not([data-mode="idle"]) .dial-progress { vector-effect: non-scaling-stroke; }
   .app:not([data-mode="idle"]) .dial-track { stroke-width: 1.5; }
   .app:not([data-mode="idle"]) .dial-progress { stroke-width: 6; }
   .app:not([data-mode="idle"]) .dial-inner { padding: 3cqh 6cqw; }

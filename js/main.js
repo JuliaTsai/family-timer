@@ -2,6 +2,7 @@
 
 import { Bell, bindAudioUnlockGestures, Wake } from './audio.js';
 import { decodeAnyHash } from './link-codec.js';
+import { initDialShape } from './dial-shape.js';
 import { initOcrModal } from './ocr.js';
 import { initSetupView } from './setup-view.js';
 import { createToastController, initShareActions, isSelfSyncedHash, syncUrlHashWithActiveGroup } from './share-link.js';
@@ -25,6 +26,7 @@ function announce(msg) {
 }
 
 bindAudioUnlockGestures();
+initDialShape(document.getElementById('dialPlate'));
 
 let currentView = 'timer';
 
