@@ -1,5 +1,5 @@
 /* 分享時間雙向即時計算器（計時主畫面快捷列 ＋ 設定抽屜兩處共用同一份狀態）
-   版型：總分享時間 [  ] 分  ÷ [−] 12 人 [＋] →  每人 [ ]分[ ]秒
+   版型：總分享時間 [  ] 分  ÷ [ 12 ] 人 →  每人 [ ]分[ ]秒
    - 「最後輸入的那一邊」是主（實線綠框），另一邊是「自動算」（虛線、淡字）
    - 中間符號顯示計算方向：輸入總時間時「÷ … →」，輸入每人時間時「← … ×」
    - 調整人數時固定住主那一邊，重算另一邊 */
@@ -97,10 +97,9 @@ export function initTimeSplitter({ container, compact = false, isLocked, onApply
       </div>
       <div class="splitter-flow">
         <span class="splitter-op splitter-op-left" aria-hidden="true">÷</span>
-        <div class="splitter-people" role="group" aria-label="參與分配人數">
-          <button type="button" class="splitter-mini-btn" data-pstep="-1" aria-label="減少 1 人">−</button>
-          <span class="splitter-people-val">12 人</span>
-          <button type="button" class="splitter-mini-btn" data-pstep="1" aria-label="增加 1 人">＋</button>
+        <div class="splitter-people">
+          <input type="text" class="splitter-people-input" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="參與分配人數">
+          <span class="splitter-unit">人</span>
         </div>
         <span class="splitter-op splitter-op-right" aria-hidden="true">→</span>
         <button type="button" class="splitter-rem-btn" hidden></button>
@@ -121,7 +120,7 @@ export function initTimeSplitter({ container, compact = false, isLocked, onApply
   const totalUnit = container.querySelector('.splitter-total-unit');
   const minInput = container.querySelector('[data-part="min"]');
   const secInput = container.querySelector('[data-part="sec"]');
-  const peopleValEl = container.querySelector('.splitter-people-val');
+  const peopleInput = container.querySelector('.splitter-people-input');
   const opLeft = container.querySelector('.splitter-op-left');
   const opRight = container.querySelector('.splitter-op-right');
   const remBtn = container.querySelector('.splitter-rem-btn');
@@ -176,7 +175,7 @@ export function initTimeSplitter({ container, compact = false, isLocked, onApply
     renderAllInstances();
   });
 
-  [totalInput, minInput, secInput].forEach((inp) => {
+  [totalInput, minInput, secInput, peopleInput].forEach((inp) => {
     inp.addEventListener('focus', () => inp.select());
     inp.addEventListener('blur', () => renderAllInstances());
     inp.addEventListener('keydown', (e) => {
@@ -195,10 +194,12 @@ export function initTimeSplitter({ container, compact = false, isLocked, onApply
     renderAllInstances();
   }
 
-  container.addEventListener('click', (e) => {
-    const pBtn = e.target.closest('button[data-pstep]');
-    if (!pBtn || isLocked()) return;
-    changeCount(currentCount(Store.getActiveGroup()) + Number(pBtn.dataset.pstep));
+  peopleInput.addEventListener('input', () => {
+    if (isLocked()) return;
+    const clean = digits(peopleInput.value).slice(0, 2);
+    if (clean !== peopleInput.value) peopleInput.value = clean;
+    const n = Number(clean);
+    if (n >= 1 && n <= 30) changeCount(n);
   });
 
   remBtn.addEventListener('click', () => {
@@ -222,11 +223,11 @@ export function initTimeSplitter({ container, compact = false, isLocked, onApply
     sides.per.dataset.role = isTotalAnchor ? 'auto' : 'main';
     opLeft.textContent = isTotalAnchor ? '÷' : '←';
     opRight.textContent = isTotalAnchor ? '→' : '×';
-    peopleValEl.textContent = `${count} 人`;
+    if (document.activeElement !== peopleInput) peopleInput.value = String(count);
     remBtn.hidden = !(rem > 0 && rem !== count);
     if (!remBtn.hidden) remBtn.textContent = `剩 ${rem} 人`;
 
-    [totalInput, minInput, secInput].forEach((inp) => { inp.disabled = locked; });
+    [totalInput, minInput, secInput, peopleInput].forEach((inp) => { inp.disabled = locked; });
     if (document.activeElement !== totalInput) {
       totalInput.value = formatTotalForInput(totalSec);
       totalUnit.textContent = totalSec % 60 === 0 ? '分' : '';

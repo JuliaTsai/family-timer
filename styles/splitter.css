@@ -110,12 +110,14 @@
 }
 
 .splitter-op {
-  min-width: 16px;
+  min-width: 22px;
   text-align: center;
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 23px;
+  font-weight: 700;
   color: var(--sage);
+  opacity: .9;
   line-height: 1;
+  transform: translateY(-1px);
 }
 
 .splitter-people {
@@ -124,28 +126,25 @@
   gap: 4px;
 }
 
-.splitter-people-val {
-  min-width: 42px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.splitter-mini-btn {
-  width: 30px;
-  height: 32px;
-  padding: 0;
-  border-radius: 9px;
+/* 人數格：一般實線細框（不參與主／自動算配色） */
+.splitter-people-input {
+  width: 44px;
+  height: 38px;
+  padding: 0 4px;
+  border-radius: 10px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
-  font-size: 16px;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.splitter-people-input:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px var(--halo);
 }
 
 .splitter-rem-btn {
@@ -220,7 +219,8 @@
 }
 
 .quick-split-bar .splitter-min-input,
-.quick-split-bar .splitter-per-input {
+.quick-split-bar .splitter-per-input,
+.quick-split-bar .splitter-people-input {
   height: 34px;
   font-size: 17px;
 }
