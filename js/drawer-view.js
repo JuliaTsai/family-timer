@@ -124,6 +124,7 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
     if (!b || engine.isActive()) return;
     const g = Store.getActiveGroup();
     g.duration = clampDuration(g.duration + Number(b.dataset.step));
+    splitter.setPerAnchor();
     Store.save();
     onChanged();
   });
@@ -133,7 +134,7 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
     if (!b || engine.isActive()) return;
     const g = Store.getActiveGroup();
     g.duration = clampDuration(Number(b.dataset.preset));
-    splitter.clearTotalTarget();
+    splitter.setPerAnchor();
     Store.save();
     onChanged();
   });
