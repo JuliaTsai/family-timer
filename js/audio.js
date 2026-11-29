@@ -187,7 +187,12 @@ export const Voice = {
 
 Voice.init();
 
+export function vibrate(pattern) {
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch { /* 不支援時略過（iOS Safari） */ }
+}
+
 export function playTimeUpCue() {
+  vibrate([220, 120, 220]);
   Bell.ring(1.0).then(() => {
     Voice.speakLater('時間到', 1.0, TIME_UP_SPEECH_DELAY_MS);
   });

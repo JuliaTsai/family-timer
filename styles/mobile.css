@@ -139,3 +139,96 @@
     box-shadow: 0 0 0 4px var(--over-halo);
   }
 }
+
+/* ============================================================
+   手機計時優先版面（≤700px）
+   - 倒數盤依可用高度放大，數字以盤面寬度 cqw 等比縮放
+   - 計時進行中收起第二排工具列，把空間讓給倒數
+   - 名單卡片改單行精簡，已分享以 ✓ 標示
+   - 超時：描邊加粗、盤面轉暖紅底，狀態一眼可辨
+   ============================================================ */
+@media (max-width: 700px) {
+  .timer-view { gap: 8px; }
+
+  /* 計時中：只留組名與選單鈕 */
+  .app:not([data-mode="idle"]) .timer-topbar-right > :not(#openDrawerBtn) { display: none; }
+  .app:not([data-mode="idle"]) .timer-topbar-right { gap: 0; }
+
+  /* 倒數盤：寬度受螢幕寬限制，高度扣除上下內容後自適應 */
+  .stage-canvas {
+    --dial-size: clamp(220px, calc(100dvh - 560px), 320px);
+    width: min(100%, var(--dial-size));
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .app:not([data-mode="idle"]) .stage-canvas {
+    --dial-size: clamp(250px, calc(100dvh - 380px), 380px);
+  }
+  .app[data-share-mode="circle"] .stage-canvas {
+    --dial-size: clamp(220px, calc(100dvh - 470px), 340px);
+  }
+  .dial-plate { container-type: inline-size; border-radius: 27%; }
+  .dial-inner { padding: 6% 6% 5%; }
+  .dial-hint { font-size: 14px; font-size: max(12px, 4.6cqw); letter-spacing: .14em; text-indent: .14em; line-height: 1.3; }
+  .dial-speaker { font-size: 24px; font-size: 9cqw; line-height: 1.2; margin-top: 1cqw; }
+  .dial-clock { font-size: 64px; font-size: 25cqw; font-weight: 250; margin-top: 1cqw; letter-spacing: -.02em; }
+  .app[data-mode="idle"] .dial-clock { font-size: 28cqw; }
+  .dial-controls { margin-top: 4cqw; gap: 8px; }
+  .btn-dial-primary,
+  .btn-dial-end,
+  .btn-dial-next { height: 44px; font-size: 15px; padding: 0 18px; }
+  .app[data-mode="over"] .btn-dial-end { padding: 0 22px; }
+  .dial-progress-summary { margin-top: 4cqw; gap: 5px; }
+  .progress-text { font-size: 12px; letter-spacing: .06em; }
+
+  /* 進度描邊：小盤面上原 2.8 太細，加粗到約 4px */
+  .dial-track { stroke-width: 2.5; }
+  .dial-progress { stroke-width: 7; }
+
+  /* 超時：盤面本身轉暖紅，不只是邊框 */
+  .app[data-mode="over"] .dial-plate { background: var(--over-halo); }
+  .app[data-mode="warn"] .dial-plate { background: color-mix(in srgb, var(--warn-halo) 55%, transparent); }
+  .app[data-mode="over"] .dial-speaker { color: var(--over-text); }
+
+  /* 名單卡片：單行、較矮，6 列可同屏 */
+  .mobile-seats { gap: 6px; }
+  .member-card { min-height: 46px; padding: 6px 10px 6px 7px; gap: 7px; }
+  .member-slot-badge { min-width: 26px; height: 22px; padding: 0 6px; font-size: 11px; }
+  .member-name { font-size: 16px; }
+  .member-name-row .seat-gender { width: 15px; height: 15px; }
+  .mobile-seats .member-state-tag { display: none; }
+  .mobile-seats .member-card.is-current .member-state-tag { display: inline-flex; font-size: 11px; color: var(--sage); }
+  .mobile-seats .member-card.is-done .member-name-row::after {
+    content: "✓";
+    margin-left: 2px;
+    font-size: 13px;
+    color: var(--sage);
+  }
+  .app[data-mode="warn"] .mobile-seats .member-card.is-current { border-color: var(--warn); box-shadow: 0 0 0 1.5px var(--warn); }
+  .app[data-mode="warn"] .mobile-seats .member-card.is-current .member-state-tag { color: var(--warn); }
+  .app[data-mode="over"] .mobile-seats .member-card.is-current { border-color: var(--over); box-shadow: 0 0 0 1.5px var(--over); background: var(--over-halo); }
+  .app[data-mode="over"] .mobile-seats .member-card.is-current .member-state-tag { color: var(--over-text); }
+
+  /* 算式列：窄螢幕不再左右裁切（虛線框已表示自動算，省略標籤） */
+  .splitter-auto-tag { display: none !important; }
+  .splitter-grid { column-gap: 3px; }
+  .splitter-cap-name { font-size: 11px; }
+  .splitter-unit { font-size: 12px; }
+  .splitter-op { min-width: 14px; font-size: 17px; }
+  .splitter-min-input,
+  .drawer .splitter-min-input { width: 52px; }
+  .splitter-per-input,
+  .drawer .splitter-per-input { width: 34px; padding: 0 2px; }
+  .splitter-people-input,
+  .drawer .splitter-people-input { width: 36px; }
+  .quick-split-bar { padding: 5px 4px 7px; }
+  .quick-split-bar .splitter-min-input,
+  .quick-split-bar .splitter-per-input,
+  .quick-split-bar .splitter-people-input { height: 34px; font-size: 16px; }
+  .drawer .time-splitter { padding: 10px 6px; }
+}
+
+/* 小螢幕（iPhone SE 等）：第二排放不下時，「分享此組」改由選單抽屜進入 */
+@media (max-width: 400px) {
+  .timer-topbar-right [data-action="share-group"] { display: none; }
+}
