@@ -148,6 +148,69 @@
   cursor: pointer;
 }
 
+/* 計時主畫面待機快捷列（計時進行中自動隱藏） */
+.quick-split-bar {
+  flex: none;
+  align-self: center;
+  margin: 6px auto 0;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-soft);
+  z-index: 4;
+  max-width: 100%;
+}
+
+.quick-split-bar[hidden] {
+  display: none !important;
+}
+
+.quick-split-bar .splitter-input-row {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.quick-split-bar .splitter-main-field {
+  flex: none;
+  min-width: 0;
+}
+
+.quick-split-bar .splitter-min-input {
+  width: 92px;
+  min-width: 0;
+  height: 36px;
+  font-size: 17px;
+}
+
+.splitter-result {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--sage);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.splitter-result[data-over="true"] {
+  color: var(--warn);
+}
+
+@media (max-width: 700px) {
+  .quick-split-bar {
+    width: 100%;
+    margin-top: 2px;
+    padding: 6px 8px;
+    border-radius: 14px;
+  }
+  .quick-split-bar .splitter-input-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 4px;
+  }
+  .quick-split-bar .splitter-box-label { font-size: 13px; }
+  .quick-split-bar .splitter-min-input { width: 78px; height: 34px; font-size: 16px; }
+  .splitter-result { font-size: 15px; }
+}
+
 .credit-note {
   margin: 4px 0 0;
   padding: 8px 0 2px;

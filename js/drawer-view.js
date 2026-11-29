@@ -31,23 +31,36 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
   drawerNewGroupBtn.prepend(createIcon('plus', { size: 16 }));
   drawerDeleteGroupBtn.prepend(createIcon('trash', { size: 16 }));
 
+  const applyDuration = (sec) => {
+    const g = Store.getActiveGroup();
+    g.duration = clampDuration(sec);
+    Store.save();
+    onChanged();
+  };
+  const confirmApplied = (closeDrawer) => {
+    const g = Store.getActiveGroup();
+    if (closeDrawer) setDrawerOpen(false);
+    const msg = `已套用每人分享時間：${formatSecHuman(g.duration)}`;
+    if (showToast) showToast(msg);
+    announce(msg);
+  };
+
   const splitter = initTimeSplitter({
     container: timeSplitterRoot,
-    applyBtn: applyDurationBtn,
     isLocked: () => engine.isActive(),
-    onApplyDuration: (sec) => {
-      const g = Store.getActiveGroup();
-      g.duration = clampDuration(sec);
-      Store.save();
-      onChanged();
-    },
-    onConfirmClose: () => {
-      const g = Store.getActiveGroup();
-      setDrawerOpen(false);
-      const msg = `已套用每人分享時間：${formatSecHuman(g.duration)}`;
-      if (showToast) showToast(msg);
-      announce(msg);
-    },
+    onApplyDuration: applyDuration,
+    onEnter: () => confirmApplied(true),
+  });
+  applyDurationBtn.addEventListener('click', () => confirmApplied(true));
+
+  // 計時主畫面待機時的「總分享時間快捷列」（與抽屜共用同一份狀態，計時進行中自動隱藏）
+  const quickSplitBar = document.querySelector('#quickSplitBar');
+  const quickSplitter = initTimeSplitter({
+    container: quickSplitBar,
+    compact: true,
+    isLocked: () => engine.isActive(),
+    onApplyDuration: applyDuration,
+    onEnter: () => confirmApplied(false),
   });
 
   function setDrawerOpen(open) {
@@ -89,6 +102,8 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
       b.classList.toggle('is-active', Number(b.dataset.overtime) === (g.overtimeFullSec || 30));
     });
     splitter.render();
+    if (quickSplitBar) quickSplitBar.hidden = locked;
+    quickSplitter.render();
   }
 
   menuBtn.addEventListener('click', () => setDrawerOpen(drawer.hidden));
@@ -109,7 +124,6 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
     if (!b || engine.isActive()) return;
     const g = Store.getActiveGroup();
     g.duration = clampDuration(g.duration + Number(b.dataset.step));
-    splitter.notifyManualDurationChange();
     Store.save();
     onChanged();
   });
