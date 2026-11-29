@@ -272,18 +272,16 @@ export const Store = {
         db.groups[target.id] = target;
       }
     }
-    const prevDoneByName = new Map();
-    if (keepDone) {
-      target.seats.forEach((s) => { if (s.name && s.done) prevDoneByName.set(s.name, true); });
-    }
+    // 依姓名保留本機原有的已分享狀態與排座位背景資訊（短連結不含背景資料，避免覆寫後遺失）
+    const prevByName = new Map(target.seats.filter((s) => s.name).map((s) => [s.name, s]));
     if (course) target.course = cleanText(course, 30);
     if (family) target.family = cleanText(family, 30);
     target.isAdvanced = Boolean(isAdvanced);
     target.seatSchema = SEAT_SCHEMA_VERSION;
-    target.seats = sanitizeSeats(seats, SEAT_SCHEMA_VERSION, target.isAdvanced).map((s) => ({
-      ...s,
-      done: Boolean(keepDone && s.name && prevDoneByName.get(s.name)),
-    }));
+    target.seats = sanitizeSeats(seats, SEAT_SCHEMA_VERSION, target.isAdvanced).map((s) => {
+      const prev = s.name ? prevByName.get(s.name) : null;
+      return { ...s, meta: s.meta || prev?.meta || null, done: Boolean(keepDone && prev?.done) };
+    });
     this.syncCircleTotalFromRoster(target);
     db.activeGroupId = target.id;
     this.save();

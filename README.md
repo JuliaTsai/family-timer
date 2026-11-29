@@ -85,6 +85,7 @@ js/
   timer-engine.js       系統時間差倒數狀態機
   setup-view.js         名單設定畫面互動
   share-link.js         組別最新名單連結即時編碼、網址列同步與分享／複製動作
+  link-codec.js         精簡短連結（#s=，可直接在 LINE 點開、不含背景資料）編解碼，相容舊版 #g=
   seat-drag.js          圓桌組員座位長按／拖曳換位控制器
   seat-profile.js       排座位學員背景提示卡與固定預覽狀態器
   seat-renderer.js      四周圓桌座位與清單卡片渲染器

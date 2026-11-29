@@ -1,7 +1,7 @@
 /* 家庭分享計時 — 主程式入口：URL Hash 載入、視圖切換、快捷鍵、離線狀態與 Service Worker */
 
 import { Bell, bindAudioUnlockGestures, Wake } from './audio.js';
-import { decodeUrlHashPayload } from './codec.js';
+import { decodeAnyHash } from './link-codec.js';
 import { initOcrModal } from './ocr.js';
 import { initSetupView } from './setup-view.js';
 import { createToastController, initShareActions, isSelfSyncedHash, syncUrlHashWithActiveGroup } from './share-link.js';
@@ -81,7 +81,7 @@ initShareActions({ showToast, announce });
 function consumeIncomingHash() {
   const rawHash = window.location.hash;
   if (!rawHash || isSelfSyncedHash(rawHash)) return false;
-  const payload = decodeUrlHashPayload(rawHash);
+  const payload = decodeAnyHash(rawHash);
   if (!payload) return false;
 
   const existing = Store.findGroupByIdentity(payload.course, payload.family);

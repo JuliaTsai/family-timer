@@ -1,40 +1,15 @@
 /* 組別分享連結產生器、網址列 Hash 即時同步與「分享此組／複製連結」動作管理
-   解決痛點：使用者修改名單、換座位或新增另一組後，隨時點「分享此組／複製連結」或複製瀏覽器網址列，
-   發出去的 100% 是目前畫面上最新的組別與座位順序，不會殘留舊組別網址。 */
+   - 修改名單、換座位或新增另一組後，分享出去的永遠是目前畫面上最新的組別與座位順序
+   - 一律使用精簡短連結（#s=，見 link-codec.js），貼到 LINE 可直接點開，且不外流排座位背景資料 */
 
-import {
-  cleanPersonName, cleanText, normalizeGender, normalizeMeta, normalizeRole,
-  PARENT_INDEX, SUB_PARENT_INDEX, TOTAL_SEATS,
-} from './codec.js';
 import { createIcon } from './icons.js';
+import { encodeShortHash } from './link-codec.js';
 import { formatGroupTitle, Store } from './store.js';
 
 const SELF_HASH_KEY = 'familyTimer.selfHash';
 
-/** 將目前組別（含修改後姓名、性別、角色標籤與排好的 12 座位順序）編碼為 #g=<Base64URL>；空白組回傳 '' */
-export function encodeGroupToHash(group) {
-  if (!group) return '';
-  const course = cleanText(group.course, 30);
-  const family = cleanText(group.family, 30);
-  const hasAnyName = Array.isArray(group.seats) && group.seats.some((s) => cleanPersonName(s?.name));
-  if (!course && !family && !hasAnyName) return '';
-
-  const s = Array.from({ length: TOTAL_SEATS }, (_, idx) => {
-    const seat = group.seats?.[idx] || {};
-    const name = cleanPersonName(seat.name);
-    const gender = name ? normalizeGender(seat.gender) : '';
-    const role = idx === PARENT_INDEX ? 'P' : idx === SUB_PARENT_INDEX ? 'S' : normalizeRole(seat.role);
-    const meta = name ? normalizeMeta(seat.meta) : null;
-    return meta ? [name, gender, role, meta] : [name, gender, role];
-  });
-
-  const payload = { v: 1, c: course, f: family, ...(group.isAdvanced ? { adv: 1 } : {}), s };
-  const bytes = new TextEncoder().encode(JSON.stringify(payload));
-  let bin = '';
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  const b64url = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  return `#g=${b64url}`;
-}
+/** 相容舊呼叫名稱：分享用 Hash 一律為精簡短連結 */
+export const encodeGroupToHash = encodeShortHash;
 
 function getSessionHash() {
   try { return window.sessionStorage.getItem(SELF_HASH_KEY) || ''; } catch { return ''; }

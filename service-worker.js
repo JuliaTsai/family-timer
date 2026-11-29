@@ -3,7 +3,7 @@
    100 組同時打開後各自完全離線運作，零伺服器請求、零互相干擾。 */
 'use strict';
 
-const CACHE_VERSION = 'family-timer-v9';
+const CACHE_VERSION = 'family-timer-v10';
 const OCR_CACHE = 'family-timer-ocr-v1';
 
 const PRECACHE_ASSETS = [
@@ -29,6 +29,7 @@ const PRECACHE_ASSETS = [
   './js/timer-engine.js',
   './js/setup-view.js',
   './js/share-link.js',
+  './js/link-codec.js',
   './js/seat-drag.js',
   './js/seat-profile.js',
   './js/seat-renderer.js',
