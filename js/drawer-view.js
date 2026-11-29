@@ -1,6 +1,5 @@
 /* 設定抽屜互動：組別切換、每人分享時間調整器、超時緩衝設定、重設已分享 */
 
-import { previewAllSounds } from './audio.js';
 import { createIcon } from './icons.js';
 import { clampDuration, clampOvertimeFull, formatGroupTitle, Store } from './store.js';
 import { formatSecHuman, initTimeSplitter } from './time-splitter.js';
@@ -21,11 +20,9 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
   const durationGroup = drawer.querySelector('#durationStepper');
   const presetsWrap = drawer.querySelector('#durationPresets');
   const overtimePresets = drawer.querySelector('#overtimePresets');
-  const testBellBtn = drawer.querySelector('#testBellBtn');
   const drawerPeopleList = drawer.querySelector('#drawerPeopleList');
 
   closeDrawerBtn.appendChild(createIcon('close', { size: 20 }));
-  testBellBtn.prepend(createIcon('bell', { size: 18 }));
   drawerEditSetupBtn.prepend(createIcon('edit', { size: 18 }));
   drawerResetDoneBtn.prepend(createIcon('reset', { size: 18 }));
   drawerNewGroupBtn.prepend(createIcon('plus', { size: 16 }));
@@ -117,7 +114,6 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
     if (engine.toggleSeatOrStart(Number(b.dataset.index))) setDrawerOpen(false);
   });
 
-  testBellBtn.addEventListener('click', previewAllSounds);
 
   durationGroup.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-step]');

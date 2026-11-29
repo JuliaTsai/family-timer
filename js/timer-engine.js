@@ -1,6 +1,6 @@
 /* 計時狀態機：同時支援「桌次座位模式（依人名）」與「就地圍圈純計時模式（以家長為中心順／逆時針，不看人名）」 */
 
-import { cancelSoundPreview, playTimeUpCue, vibrate, Voice, Wake, WARN_VOICE_VOLUME } from './audio.js';
+import { playTimeUpCue, vibrate, Wake } from './audio.js';
 import { Store } from './store.js';
 
 export const WARN_SECONDS = 20;
@@ -57,7 +57,6 @@ export function createTimerEngine({ onTick, onStateChange, announce }) {
     if (!state.spoke20 && lateBy20 >= 0) {
       state.spoke20 = true;
       if (g.duration > WARN_SECONDS && lateBy20 < LATE_BELL_LIMIT_MS && overMs < 0) {
-        Voice.speak('剩下 20 秒', WARN_VOICE_VOLUME);
         vibrate(120);
         announce('剩下 20 秒');
       }
@@ -79,7 +78,6 @@ export function createTimerEngine({ onTick, onStateChange, announce }) {
   function clear() {
     stopLoop();
     Object.assign(state, { targetKind: null, slotIndex: null, running: false, accumulated: 0, runStart: 0, spoke20: false, rang0: false });
-    cancelSoundPreview();
     Wake.sync();
   }
 

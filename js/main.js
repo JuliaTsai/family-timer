@@ -1,6 +1,6 @@
 /* 家庭分享計時 — 主程式入口：URL Hash 載入、視圖切換、快捷鍵、離線狀態與 Service Worker */
 
-import { Bell, bindAudioUnlockGestures, Wake } from './audio.js';
+import { Wake } from './audio.js';
 import { decodeAnyHash } from './link-codec.js';
 import { initDialShape } from './dial-shape.js';
 import { initOcrModal } from './ocr.js';
@@ -25,7 +25,6 @@ function announce(msg) {
   setTimeout(() => { announcer.textContent = msg; }, 40);
 }
 
-bindAudioUnlockGestures();
 initDialShape(document.getElementById('dialPlate'));
 
 let currentView = 'timer';
@@ -135,7 +134,6 @@ document.addEventListener('keydown', (e) => {
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
-    if (Bell.ctx && Bell.ctx.state !== 'running') Bell.ctx.resume().catch(() => {});
     engine.tick();
   }
   Wake.sync();
