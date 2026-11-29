@@ -252,6 +252,9 @@ export function initTimerView({ appEl, root, drawer, engine, onEditSetup, announ
     announce(arranging ? '排座位模式：點選學員可固定查看背景資訊，拖曳可換座位' : '已完成排位');
   });
 
+  dialClock.addEventListener('click', () => {
+    if (!engine.isActive()) drawerCtrl.openDrawer();
+  });
   circleIdleStartBtn.addEventListener('click', () => engine.startOrAdvanceCircle());
   nextCircleBtn.addEventListener('click', () => engine.startOrAdvanceCircle());
   pauseBtn.addEventListener('click', () => (engine.isRunning() ? engine.pause() : engine.resume()));

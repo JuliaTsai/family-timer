@@ -1,0 +1,154 @@
+/* 全組總時間快捷均分器樣式 ＋ 原創者致謝標註 */
+
+.time-splitter {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-soft);
+}
+
+.panel-card.is-locked .time-splitter {
+  opacity: .45;
+  pointer-events: none;
+}
+
+.splitter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.splitter-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: .03em;
+}
+
+.splitter-people {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.splitter-people-val {
+  min-width: 44px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.splitter-mini-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.splitter-rem-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--sage);
+  background: var(--halo);
+  color: var(--sage);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.splitter-presets {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.splitter-chip {
+  height: 36px;
+  padding: 0 4px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.splitter-custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.splitter-custom-label {
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.splitter-min-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.splitter-min-input {
+  width: 58px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.splitter-min-input::-webkit-inner-spin-button,
+.splitter-min-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.splitter-unit {
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.splitter-summary {
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sage);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.app[data-mode="idle"] .dial-clock {
+  cursor: pointer;
+}
+
+.credit-note {
+  margin: 4px 0 0;
+  padding: 8px 0 2px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink3);
+  letter-spacing: .06em;
+}

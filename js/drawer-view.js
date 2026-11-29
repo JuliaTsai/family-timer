@@ -3,6 +3,7 @@
 import { previewAllSounds } from './audio.js';
 import { createIcon } from './icons.js';
 import { clampDuration, clampOvertimeFull, formatGroupTitle, Store } from './store.js';
+import { formatSecHuman, initTimeSplitter } from './time-splitter.js';
 
 export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, buildMemberCard, onChanged, onEditSetup, announce }) {
   const drawerBackdrop = document.querySelector('#drawerBackdrop');
@@ -13,6 +14,7 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
   const drawerEditSetupBtn = drawer.querySelector('#drawerEditSetupBtn');
   const drawerResetDoneBtn = drawer.querySelector('#drawerResetDoneBtn');
   const durationCard = drawer.querySelector('#durationCard');
+  const timeSplitterRoot = drawer.querySelector('#timeSplitterRoot');
   const durationMin = drawer.querySelector('#durationMin');
   const durationSec = drawer.querySelector('#durationSec');
   const durationGroup = drawer.querySelector('#durationStepper');
@@ -27,6 +29,18 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
   drawerResetDoneBtn.prepend(createIcon('reset', { size: 18 }));
   drawerNewGroupBtn.prepend(createIcon('plus', { size: 16 }));
   drawerDeleteGroupBtn.prepend(createIcon('trash', { size: 16 }));
+
+  const splitter = initTimeSplitter({
+    container: timeSplitterRoot,
+    isLocked: () => engine.isActive(),
+    onApplyDuration: (sec, res) => {
+      const g = Store.getActiveGroup();
+      g.duration = clampDuration(sec);
+      Store.save();
+      onChanged();
+      announce(`已依總時間 ${res.totalMinutes} 分鐘均分給 ${res.peopleCount} 人，每人 ${formatSecHuman(g.duration)}`);
+    },
+  });
 
   function setDrawerOpen(open) {
     drawer.hidden = !open;
@@ -66,6 +80,7 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
     overtimePresets.querySelectorAll('button[data-overtime]').forEach((b) => {
       b.classList.toggle('is-active', Number(b.dataset.overtime) === (g.overtimeFullSec || 30));
     });
+    splitter.render();
   }
 
   menuBtn.addEventListener('click', () => setDrawerOpen(drawer.hidden));
@@ -86,6 +101,7 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
     if (!b || engine.isActive()) return;
     const g = Store.getActiveGroup();
     g.duration = clampDuration(g.duration + Number(b.dataset.step));
+    splitter.notifyManualDurationChange();
     Store.save();
     onChanged();
   });
@@ -95,6 +111,7 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
     if (!b || engine.isActive()) return;
     const g = Store.getActiveGroup();
     g.duration = clampDuration(Number(b.dataset.preset));
+    splitter.notifyManualDurationChange();
     Store.save();
     onChanged();
   });
@@ -150,6 +167,7 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
 
   return {
     renderDrawer,
+    openDrawer: () => setDrawerOpen(true),
     closeDrawer: () => setDrawerOpen(false),
     isDrawerOpen: () => !drawer.hidden,
   };

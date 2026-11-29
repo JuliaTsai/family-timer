@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./styles/seats.css">
   <link rel="stylesheet" href="./styles/circle.css">
   <link rel="stylesheet" href="./styles/panels.css">
+  <link rel="stylesheet" href="./styles/splitter.css">
   <link rel="stylesheet" href="./styles/modals.css">
   <link rel="stylesheet" href="./styles/profile.css">
   <link rel="stylesheet" href="./styles/mobile.css">
@@ -71,6 +72,7 @@
           </div>
           <button type="button" class="btn-pill btn-solid btn-lg" id="finishSetupBtn">完成，開始分享</button>
         </footer>
+        <p class="credit-note">感謝原創者：岱德醫</p>
       </div>
     </main>
 
@@ -123,7 +125,7 @@
             <div class="dial-inner" id="dialInner">
               <span class="dial-hint" id="dialHint">點選名字開始</span>
               <span class="dial-speaker" id="dialSpeaker" hidden></span>
-              <span class="dial-clock" id="dialClock" role="timer" aria-live="off">01:00</span>
+              <span class="dial-clock" id="dialClock" role="timer" aria-live="off" title="點一下設定時間或依總時間均分">01:00</span>
               <button type="button" class="btn-pill btn-dial-primary circle-start-btn" id="circleIdleStartBtn" hidden><span>開始計時</span></button>
               <div class="dial-controls" id="dialControls" hidden>
                 <button type="button" class="btn-pill btn-dial-primary" id="pauseBtn" data-resume="false"><span id="pauseBtnText">暫停</span></button>
@@ -175,6 +177,7 @@
           <h3 class="panel-card-title">每人分享時間</h3>
           <button type="button" class="btn-pill btn-outline btn-sm" id="testBellBtn">試音量大小</button>
         </div>
+        <div class="time-splitter" id="timeSplitterRoot"></div>
         <div class="stepper" id="durationStepper" role="group" aria-label="調整每人分享時間">
           <div class="stepper-col">
             <button type="button" class="stepper-btn" data-step="60" aria-label="增加 1 分鐘">＋</button>
@@ -215,6 +218,7 @@
         </div>
         <div class="drawer-people-grid" id="drawerPeopleList"></div>
       </section>
+      <footer class="credit-note">感謝原創者：岱德醫</footer>
     </div>
   </aside>
 
@@ -244,14 +248,8 @@
       <p class="modal-hint" id="ocrStatus">拍下現場紙本印出來的名單，框選「姓名」欄位即可自動填入（本機辨識，照片不會上傳伺服器）。</p>
 
       <div class="ocr-pick-row">
-        <label class="btn-pill btn-solid btn-sm ocr-file-btn">
-          <span>開啟相機拍照</span>
-          <input type="file" id="ocrCameraInput" accept="image/*" capture="environment" hidden>
-        </label>
-        <label class="btn-pill btn-outline btn-sm ocr-file-btn">
-          <span>從相簿選照片</span>
-          <input type="file" id="ocrAlbumInput" accept="image/*" hidden>
-        </label>
+        <label class="btn-pill btn-solid btn-sm ocr-file-btn"><span>開啟相機拍照</span><input type="file" id="ocrCameraInput" accept="image/*" capture="environment" hidden></label>
+        <label class="btn-pill btn-outline btn-sm ocr-file-btn"><span>從相簿選照片</span><input type="file" id="ocrAlbumInput" accept="image/*" hidden></label>
         <button type="button" class="btn-pill btn-outline btn-sm" id="ocrRotateBtn" hidden>旋轉 90°</button>
       </div>
 

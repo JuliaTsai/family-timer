@@ -3,7 +3,7 @@
    100 組同時打開後各自完全離線運作，零伺服器請求、零互相干擾。 */
 'use strict';
 
-const CACHE_VERSION = 'family-timer-v6';
+const CACHE_VERSION = 'family-timer-v7';
 const OCR_CACHE = 'family-timer-ocr-v1';
 
 const PRECACHE_ASSETS = [
@@ -17,6 +17,7 @@ const PRECACHE_ASSETS = [
   './styles/seats.css',
   './styles/circle.css',
   './styles/panels.css',
+  './styles/splitter.css',
   './styles/modals.css',
   './styles/profile.css',
   './styles/mobile.css',
@@ -34,6 +35,7 @@ const PRECACHE_ASSETS = [
   './js/circle-view.js',
   './js/timer-view.js',
   './js/drawer-view.js',
+  './js/time-splitter.js',
   './js/ocr.js',
   './fonts/inter-latin-var.woff2',
   './fonts/noto-sans-tc-subset.woff2',

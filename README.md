@@ -3,7 +3,7 @@
 方便小組「家長、副家長」帶分享時使用的純靜態離線計時小程式（PWA）。
 支援從**排組雷達**一鍵帶入小組名單，或現場手動輸入、一次貼上多個名字、拍照紙本名單本機 OCR 自動填入。
 
-> 致謝：計時核心與 iOS 音訊防休眠機制延伸改版自原創專案 `dichiwu/share-timer`。本專案獨立部署於 `https://juliatsai.github.io/family-timer/`，不影響原創專案。
+> 感謝原創者：岱德醫（`dichiwu/share-timer`）。計時核心與 iOS 音訊防休眠機制延伸改版自原創專案，本專案獨立部署於 `https://juliatsai.github.io/family-timer/`，不影響原創專案。
 
 ---
 
@@ -72,6 +72,7 @@ styles/
   seats.css             四周 12 座位環桌樣式（含正副家長與小天使角色標籤）
   circle.css            序號／就地圍圈模式樣式
   panels.css            設定抽屜、時間調整器與成員清單卡片
+  splitter.css          全組總時間快捷均分器與原創者致謝樣式
   modals.css            一次貼上與紙本 OCR 拉框彈窗樣式
   profile.css           排座位學員背景提示卡樣式
   mobile.css            手機窄螢幕專屬響應式樣式
@@ -90,5 +91,6 @@ js/
   circle-view.js        序號／就地圍圈模式控制器
   timer-view.js         計時主畫面整合控制器
   drawer-view.js        設定抽屜與組別切換互動
+  time-splitter.js      全組總時間快捷平均分配計算器
   ocr.js                紙本拍照裁切、去陰影強化與 Tesseract.js 本機辨識
 ```
