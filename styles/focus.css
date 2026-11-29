@@ -151,6 +151,9 @@
   .app[data-sheet="open"] .timer-side .circle-toolbar,
   .app[data-sheet="open"] .timer-side .mobile-profile-slot { display: none !important; }
   .focus-sheet-backdrop { position: fixed; inset: 0; z-index: 30; background: var(--scrim); }
+
+  /* 計時中不顯示加入主畫面提示，避免擋住按鈕；回到待機時才出現 */
+  .app:not([data-mode="idle"]) ~ .install-hint { display: none; }
 }
 
 /* 加入主畫面一次性提示 */
