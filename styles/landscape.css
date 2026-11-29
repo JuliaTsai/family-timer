@@ -1,0 +1,66 @@
+/* 手機橫擺（高度 ≤500px）專用版面：左＝倒數盤（依高度放到最大）、右＝快捷列＋名單（可捲動）
+   其餘手機優化（計時中收起工具列、精簡名單卡片、超時變色）沿用 mobile.css 同一組媒體查詢。
+   直式／平板：.timer-side 以 display: contents 透明化，並用 order 維持原本上下順序。 */
+
+.timer-side { display: contents; }
+.timer-topbar { order: 0; }
+.circle-toolbar,
+.quick-split-bar { order: 1; }
+.stage-outer { order: 2; }
+.mobile-profile-slot,
+.mobile-seats,
+.mobile-circle-grid { order: 3; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .timer-view {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 18px;
+    row-gap: 6px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding: calc(var(--safe-top) + 6px) calc(var(--safe-right) + 14px) calc(var(--safe-bottom) + 8px) calc(var(--safe-left) + 14px);
+  }
+
+  /* 頂端列：單排不換行 */
+  .timer-topbar { grid-column: 1 / -1; grid-row: 1; flex-wrap: nowrap; min-height: 40px; gap: 10px; }
+  .header-group-btn { max-width: none; min-width: 0; flex: 1 1 auto; }
+  .timer-topbar-right { width: auto; order: 0; flex: none; justify-content: flex-end; gap: 6px; }
+  #openDrawerBtn { position: static; width: 38px; height: 38px; }
+  .family-heading { font-size: 18px; }
+
+  /* 左欄：倒數盤，尺寸＝可用高度（不超過螢幕寬一半） */
+  .stage-outer { grid-column: 1; grid-row: 2; align-self: center; justify-self: center; margin: 0; }
+  .stage-canvas,
+  .app:not([data-mode="idle"]) .stage-canvas,
+  .app[data-share-mode="circle"] .stage-canvas {
+    --dial-size: min(calc(100dvh - 66px - var(--safe-top) - var(--safe-bottom)), 52vw);
+    width: var(--dial-size);
+    height: var(--dial-size);
+    aspect-ratio: auto;
+  }
+
+  /* 右欄：快捷列、排位資訊、名單／號碼格，超出時右欄自行捲動 */
+  .timer-side {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 4px;
+  }
+  .timer-side > [hidden] { display: none !important; }
+  .circle-toolbar { flex-wrap: wrap; justify-content: flex-start; gap: 6px; }
+  .quick-split-bar { width: 100%; margin: 0; }
+
+  .mobile-seats { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 5px; }
+  .mobile-seats .member-card { min-height: 40px; padding: 4px 9px 4px 6px; }
+  .mobile-circle-grid { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
+  .mobile-num-btn { min-height: 44px; }
+}

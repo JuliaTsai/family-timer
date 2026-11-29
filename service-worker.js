@@ -3,7 +3,7 @@
    100 組同時打開後各自完全離線運作，零伺服器請求、零互相干擾。 */
 'use strict';
 
-const CACHE_VERSION = 'family-timer-v14';
+const CACHE_VERSION = 'family-timer-v15';
 const OCR_CACHE = 'family-timer-ocr-v1';
 
 const PRECACHE_ASSETS = [
@@ -21,6 +21,7 @@ const PRECACHE_ASSETS = [
   './styles/modals.css',
   './styles/profile.css',
   './styles/mobile.css',
+  './styles/landscape.css',
   './js/main.js',
   './js/icons.js',
   './js/codec.js',

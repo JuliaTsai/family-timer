@@ -4,7 +4,7 @@ import { initCircleView } from './circle-view.js';
 import { initDrawerView } from './drawer-view.js';
 import { createIcon } from './icons.js';
 import { initSeatDrag } from './seat-drag.js';
-import { createProfileInspector, syncArrangeProfileSlots } from './seat-profile.js';
+import { createProfileInspector, isCompactLayout, syncArrangeProfileSlots } from './seat-profile.js';
 import { buildMemberListCard, renderRingSeatButton, TABLE_SEAT_COORDS } from './seat-renderer.js';
 import { isLockedRoleIndex, Store } from './store.js';
 
@@ -130,7 +130,7 @@ export function initTimerView({ appEl, root, drawer, engine, onEditSetup, showTo
   }
 
   function updateStageScale() {
-    if (stageOuter.offsetParent === null || window.innerWidth <= 700) return;
+    if (stageOuter.offsetParent === null || isCompactLayout()) return;
     const rect = stageOuter.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const scale = Math.min(1.12, rect.width / 960, rect.height / 800);
@@ -292,6 +292,7 @@ export function initTimerView({ appEl, root, drawer, engine, onEditSetup, showTo
   });
 
   window.addEventListener('resize', () => requestAnimationFrame(updateStageScale));
+  window.addEventListener('orientationchange', () => setTimeout(renderAll, 150));
   if (window.visualViewport) window.visualViewport.addEventListener('resize', () => requestAnimationFrame(updateStageScale));
 
   return { renderAll, renderClockOnly, closeDrawer: drawerCtrl.closeDrawer, isDrawerOpen: drawerCtrl.isDrawerOpen };

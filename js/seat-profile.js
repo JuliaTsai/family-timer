@@ -5,6 +5,12 @@ import { formatRoleLabel } from './codec.js';
 import { createIcon } from './icons.js';
 import { isLockedRoleIndex } from './store.js';
 
+/** 手機版面判斷（直式窄螢幕或橫擺矮螢幕），須與 CSS 媒體查詢一致 */
+const COMPACT_QUERY = '(max-width: 700px), (orientation: landscape) and (max-height: 500px)';
+export function isCompactLayout() {
+  return typeof window.matchMedia === 'function' ? window.matchMedia(COMPACT_QUERY).matches : window.innerWidth <= 700;
+}
+
 export function hasGroupProfileMeta(group) {
   return Boolean(group?.seats?.some((s) => s.name && s.meta));
 }
@@ -175,7 +181,7 @@ export function syncArrangeProfileSlots({ arranging, group, inspector, dialInner
   const inspectedIdx = arranging ? inspector.activeIdx() : null;
   const seat = inspectedIdx !== null ? group.seats[inspectedIdx] : null;
   const show = Boolean(arranging && seat?.name);
-  const narrow = window.innerWidth <= 700;
+  const narrow = isCompactLayout();
 
   dialInner.hidden = show && !narrow;
   if (show && !narrow) {
