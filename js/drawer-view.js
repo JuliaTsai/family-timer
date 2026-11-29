@@ -5,7 +5,7 @@ import { createIcon } from './icons.js';
 import { clampDuration, clampOvertimeFull, formatGroupTitle, Store } from './store.js';
 import { formatSecHuman, initTimeSplitter } from './time-splitter.js';
 
-export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, buildMemberCard, onChanged, onEditSetup, announce }) {
+export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, buildMemberCard, onChanged, onEditSetup, showToast, announce }) {
   const drawerBackdrop = document.querySelector('#drawerBackdrop');
   const closeDrawerBtn = drawer.querySelector('#closeDrawerBtn');
   const drawerGroupSelect = drawer.querySelector('#drawerGroupSelect');
@@ -15,6 +15,7 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
   const drawerResetDoneBtn = drawer.querySelector('#drawerResetDoneBtn');
   const durationCard = drawer.querySelector('#durationCard');
   const timeSplitterRoot = drawer.querySelector('#timeSplitterRoot');
+  const applyDurationBtn = drawer.querySelector('#applyDurationBtn');
   const durationMin = drawer.querySelector('#durationMin');
   const durationSec = drawer.querySelector('#durationSec');
   const durationGroup = drawer.querySelector('#durationStepper');
@@ -32,13 +33,20 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
 
   const splitter = initTimeSplitter({
     container: timeSplitterRoot,
+    applyBtn: applyDurationBtn,
     isLocked: () => engine.isActive(),
-    onApplyDuration: (sec, res) => {
+    onApplyDuration: (sec) => {
       const g = Store.getActiveGroup();
       g.duration = clampDuration(sec);
       Store.save();
       onChanged();
-      announce(`已依總時間 ${res.totalMinutes} 分鐘均分給 ${res.peopleCount} 人，每人 ${formatSecHuman(g.duration)}`);
+    },
+    onConfirmClose: () => {
+      const g = Store.getActiveGroup();
+      setDrawerOpen(false);
+      const msg = `已套用每人分享時間：${formatSecHuman(g.duration)}`;
+      if (showToast) showToast(msg);
+      announce(msg);
     },
   });
 
@@ -111,7 +119,7 @@ export function initDrawerView({ drawer, menuBtn, headerGroupTrigger, engine, bu
     if (!b || engine.isActive()) return;
     const g = Store.getActiveGroup();
     g.duration = clampDuration(Number(b.dataset.preset));
-    splitter.notifyManualDurationChange();
+    splitter.clearTotalTarget();
     Store.save();
     onChanged();
   });

@@ -71,6 +71,7 @@ const timerView = initTimerView({
   drawer: drawerEl,
   engine,
   onEditSetup: () => switchView('setup'),
+  showToast,
   announce,
 });
 

@@ -8,7 +8,7 @@ import { createProfileInspector, syncArrangeProfileSlots } from './seat-profile.
 import { buildMemberListCard, renderRingSeatButton, TABLE_SEAT_COORDS } from './seat-renderer.js';
 import { isLockedRoleIndex, Store } from './store.js';
 
-export function initTimerView({ appEl, root, drawer, engine, onEditSetup, announce }) {
+export function initTimerView({ appEl, root, drawer, engine, onEditSetup, showToast, announce }) {
   const courseBadge = root.querySelector('#topCourseBadge');
   const familyTitle = root.querySelector('#topFamilyTitle');
   const headerGroupTrigger = root.querySelector('#headerGroupTrigger');
@@ -145,6 +145,7 @@ export function initTimerView({ appEl, root, drawer, engine, onEditSetup, announ
     buildMemberCard,
     onChanged: () => renderAll(),
     onEditSetup,
+    showToast,
     announce,
   });
 
