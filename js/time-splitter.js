@@ -1,5 +1,7 @@
 /* 分享時間雙向即時計算器（計時主畫面快捷列 ＋ 設定抽屜兩處共用同一份狀態）
-   版型：總分享時間 [  ] 分  ÷ [ 12 ] 人 →  每人 [ ]分[ ]秒
+   版型（上排標題、下排輸入框）：
+     總分享時間 [自動算]      人數        每人
+     [ 15 ] 分        ÷    [ 12 ] 人  →   [ 1 ]分[ 15 ]秒
    - 「最後輸入的那一邊」是主（實線綠框），另一邊是「自動算」（虛線、淡字）
    - 中間符號顯示計算方向：輸入總時間時「÷ … →」，輸入每人時間時「← … ×」
    - 調整人數時固定住主那一邊，重算另一邊 */
@@ -88,29 +90,28 @@ export function initTimeSplitter({ container, compact = false, isLocked, onApply
   if (!container) return { render() {}, setPerAnchor() {} };
 
   container.innerHTML = `
-    <div class="splitter-input-row">
-      <div class="splitter-side" data-side="total">
-        <span class="splitter-box-label">總分享時間</span>
+    <div class="splitter-grid">
+      <div class="splitter-cap" data-side="total"><span class="splitter-cap-name">總分享時間</span><span class="splitter-auto-tag">自動算</span></div>
+      <span aria-hidden="true"></span>
+      <div class="splitter-cap" data-side="people"><span class="splitter-cap-name">人數</span><button type="button" class="splitter-rem-btn" hidden></button></div>
+      <span aria-hidden="true"></span>
+      <div class="splitter-cap" data-side="per"><span class="splitter-cap-name">每人</span><span class="splitter-auto-tag">自動算</span></div>
+
+      <div class="splitter-field" data-side="total">
         <input type="text" class="splitter-min-input" inputmode="decimal" autocomplete="off" placeholder="分鐘" aria-label="全組總分享時間（分鐘）">
         <span class="splitter-unit splitter-total-unit">分</span>
-        <span class="splitter-auto-tag" data-for="total">自動算</span>
       </div>
-      <div class="splitter-flow">
-        <span class="splitter-op splitter-op-left" aria-hidden="true">÷</span>
-        <div class="splitter-people">
-          <input type="text" class="splitter-people-input" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="參與分配人數">
-          <span class="splitter-unit">人</span>
-        </div>
-        <span class="splitter-op splitter-op-right" aria-hidden="true">→</span>
-        <button type="button" class="splitter-rem-btn" hidden></button>
+      <span class="splitter-op splitter-op-left" aria-hidden="true">÷</span>
+      <div class="splitter-field" data-side="people">
+        <input type="text" class="splitter-people-input" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="參與分配人數">
+        <span class="splitter-unit">人</span>
       </div>
-      <div class="splitter-side" data-side="per">
-        <span class="splitter-box-label">每人</span>
+      <span class="splitter-op splitter-op-right" aria-hidden="true">→</span>
+      <div class="splitter-field" data-side="per">
         <input type="text" class="splitter-per-input" data-part="min" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="每人分享分鐘">
         <span class="splitter-unit">分</span>
         <input type="text" class="splitter-per-input" data-part="sec" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="每人分享秒數（上下鍵每次 5 秒）">
         <span class="splitter-unit">秒</span>
-        <span class="splitter-auto-tag" data-for="per">自動算</span>
       </div>
     </div>
     <div class="splitter-summary"${compact ? ' data-compact="true"' : ''}></div>
@@ -125,7 +126,6 @@ export function initTimeSplitter({ container, compact = false, isLocked, onApply
   const opRight = container.querySelector('.splitter-op-right');
   const remBtn = container.querySelector('.splitter-rem-btn');
   const summaryEl = container.querySelector('.splitter-summary');
-  const sides = { total: container.querySelector('[data-side="total"]'), per: container.querySelector('[data-side="per"]') };
 
   function applyFromTotal() {
     const g = Store.getActiveGroup();
@@ -219,8 +219,6 @@ export function initTimeSplitter({ container, compact = false, isLocked, onApply
     const bufferSec = isTotalAnchor ? Math.max(0, totalSec - g.duration * count) : 0;
 
     container.dataset.anchor = isTotalAnchor ? 'total' : 'per';
-    sides.total.dataset.role = isTotalAnchor ? 'main' : 'auto';
-    sides.per.dataset.role = isTotalAnchor ? 'auto' : 'main';
     opLeft.textContent = isTotalAnchor ? '÷' : '←';
     opRight.textContent = isTotalAnchor ? '→' : '×';
     if (document.activeElement !== peopleInput) peopleInput.value = String(count);

@@ -16,26 +16,38 @@
   pointer-events: none;
 }
 
-.splitter-input-row {
+/* 兩排格線：上排＝標題（名稱＋狀態），下排＝輸入框與運算符號，五欄上下對齊 */
+.splitter-grid {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto;
+  grid-template-rows: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 4px;
+}
+
+.splitter-cap {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 10px;
+  gap: 5px;
+  min-height: 20px;
+  white-space: nowrap;
 }
 
-.splitter-side,
-.splitter-flow {
+.splitter-cap-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink2);
+  letter-spacing: .04em;
+}
+
+.splitter-field {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-}
-
-.splitter-box-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
+  justify-content: center;
+  gap: 4px;
 }
 
 .splitter-min-input,
@@ -54,8 +66,8 @@
   transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
 }
 
-.splitter-min-input { width: 76px; }
-.splitter-per-input { width: 44px; }
+.splitter-min-input { width: 68px; }
+.splitter-per-input { width: 42px; }
 
 .splitter-min-input::placeholder {
   font-size: 13px;
@@ -68,9 +80,16 @@
   box-shadow: 0 0 0 3px var(--halo);
 }
 
-/* 自動算的那一邊：虛線框、淡字、顯示「自動算」小標 */
-.splitter-side[data-role="auto"] .splitter-min-input,
-.splitter-side[data-role="auto"] .splitter-per-input {
+/* 主（使用者輸入的那一邊）：標題名稱轉為綠色加粗 */
+[data-anchor="total"] .splitter-cap[data-side="total"] .splitter-cap-name,
+[data-anchor="per"] .splitter-cap[data-side="per"] .splitter-cap-name {
+  color: var(--sage);
+  font-weight: 600;
+}
+
+/* 自動算的那一邊：虛線框、淡字 */
+[data-anchor="total"] .splitter-field[data-side="per"] .splitter-per-input,
+[data-anchor="per"] .splitter-field[data-side="total"] .splitter-min-input {
   border-style: dashed;
   border-color: var(--line-strong);
   background: transparent;
@@ -78,24 +97,21 @@
   font-weight: 500;
 }
 
-.splitter-side[data-role="auto"] .splitter-box-label {
-  color: var(--ink2);
-  font-weight: 500;
-}
-
+/* 「自動算」標題標籤：只出現在自動算那一邊的標題列 */
 .splitter-auto-tag {
   display: none;
-  height: 20px;
+  height: 18px;
   padding: 0 7px;
   border-radius: 999px;
   border: 1px dashed var(--line-strong);
   font-size: 11px;
-  color: var(--ink3);
+  color: var(--ink2);
   align-items: center;
   white-space: nowrap;
 }
 
-.splitter-side[data-role="auto"] .splitter-auto-tag {
+[data-anchor="total"] .splitter-cap[data-side="per"] .splitter-auto-tag,
+[data-anchor="per"] .splitter-cap[data-side="total"] .splitter-auto-tag {
   display: inline-flex;
 }
 
@@ -120,12 +136,6 @@
   transform: translateY(-1px);
 }
 
-.splitter-people {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
 /* 人數格：一般實線細框（不參與主／自動算配色） */
 .splitter-people-input {
   width: 44px;
@@ -148,16 +158,20 @@
 }
 
 .splitter-rem-btn {
-  height: 28px;
-  padding: 0 9px;
+  height: 18px;
+  padding: 0 7px;
   border-radius: 999px;
   border: 1px solid var(--sage);
   background: var(--halo);
   color: var(--sage);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+}
+
+.splitter-rem-btn[hidden] {
+  display: none !important;
 }
 
 .splitter-summary {
@@ -198,24 +212,19 @@
   flex: none;
   align-self: center;
   margin: 6px auto 0;
-  padding: 7px 14px;
-  border-radius: 22px;
+  padding: 7px 16px 9px;
+  border-radius: 18px;
   border: 1px solid var(--line-strong);
   background: var(--surface-soft);
   z-index: 4;
   max-width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .quick-split-bar[hidden] {
   display: none !important;
-}
-
-.quick-split-bar .splitter-input-row {
-  flex-wrap: nowrap;
-  gap: 8px;
 }
 
 .quick-split-bar .splitter-min-input,
@@ -225,21 +234,25 @@
   font-size: 17px;
 }
 
-@media (max-width: 860px) {
-  .quick-split-bar .splitter-input-row { flex-wrap: wrap; row-gap: 6px; }
-}
-
 @media (max-width: 700px) {
   .quick-split-bar {
     width: 100%;
     margin-top: 2px;
-    padding: 7px 8px;
+    padding: 6px 6px 8px;
     border-radius: 14px;
   }
-  .splitter-box-label { font-size: 13px; }
-  .splitter-min-input { width: 66px; }
-  .splitter-per-input { width: 40px; }
+  .splitter-grid { column-gap: 4px; }
+  .splitter-op { min-width: 16px; font-size: 20px; }
+  .splitter-min-input { width: 58px; }
+  .splitter-per-input { width: 36px; }
+  .splitter-people-input { width: 38px; }
 }
+
+/* 設定抽屜較窄：與手機同尺寸 */
+.drawer .splitter-grid { column-gap: 5px; }
+.drawer .splitter-min-input { width: 60px; }
+.drawer .splitter-per-input { width: 38px; }
+.drawer .splitter-people-input { width: 40px; }
 
 .credit-note {
   margin: 4px 0 0;
