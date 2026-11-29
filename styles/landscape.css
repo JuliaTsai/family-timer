@@ -90,14 +90,17 @@
   }
   .app:not([data-mode="idle"]) .dial-track { stroke-width: 1.5; }
   .app:not([data-mode="idle"]) .dial-progress { stroke-width: 6; }
-  .app:not([data-mode="idle"]) .dial-inner { padding: 3cqh 6cqw; }
-  .app:not([data-mode="idle"]) .dial-hint { font-size: max(12px, min(3.2cqw, 6.5cqh)); }
-  .app:not([data-mode="idle"]) .dial-speaker { font-size: min(7cqw, 14cqh); margin-top: 0; }
-  .app:not([data-mode="idle"]) .dial-clock { font-size: min(30cqw, 46cqh); line-height: .95; margin-top: 0; }
-  .app:not([data-mode="idle"]) .dial-controls { margin-top: 2.5cqh; }
+  .app:not([data-mode="idle"]) .dial-inner { padding: 2.5cqh 6cqw; justify-content: center; }
+  /* 垂直空間預算約 85cqh：子項目一律不被壓縮（避免姓名被裁切），字級以盤面高為主 */
+  .app:not([data-mode="idle"]) .dial-inner > * { flex-shrink: 0; }
+  .app:not([data-mode="idle"]) .dial-hint { font-size: max(12px, min(3.2cqw, 5.5cqh)); line-height: 1.25; }
+  .app:not([data-mode="idle"]) .dial-speaker { font-size: min(7cqw, 11cqh); line-height: 1.25; margin-top: .5cqh; overflow: visible; }
+  .app:not([data-mode="idle"]) .dial-clock { font-size: min(30cqw, 40cqh); line-height: .92; margin-top: .5cqh; }
+  .app:not([data-mode="idle"]) .dial-controls { margin-top: 2cqh; }
   .app:not([data-mode="idle"]) .btn-dial-primary,
   .app:not([data-mode="idle"]) .btn-dial-end,
-  .app:not([data-mode="idle"]) .btn-dial-next { height: max(40px, 12cqh); font-size: max(15px, 4.4cqh); padding: 0 max(18px, 4cqw); }
-  .app:not([data-mode="idle"]) .dial-progress-summary { margin-top: 2.5cqh; gap: 4px; }
-  .app:not([data-mode="idle"]) .progress-dots { max-width: 60cqw; }
+  .app:not([data-mode="idle"]) .btn-dial-next { height: max(36px, 11cqh); font-size: max(14px, 4.2cqh); padding: 0 max(18px, 4cqw); }
+  .app:not([data-mode="idle"]) .dial-progress-summary { margin-top: 1.5cqh; gap: 0; }
+  .app:not([data-mode="idle"]) .progress-dots { display: none; }
+  .app:not([data-mode="idle"]) .progress-text { font-size: max(11px, 3.8cqh); }
 }
