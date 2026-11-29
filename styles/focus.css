@@ -1,0 +1,176 @@
+/* 手機橫拿「滿版專注模式」（計時進行中：ok／warn／over，含暫停）＋ 名單底部抽屜 ＋ 加入主畫面提示
+   觸發：(orientation: landscape) and (max-height: 520px) 且 .app[data-mode] ≠ idle
+   版面三列：上＝「狀態 · 講者」＋右側「已分享 x / N」；中＝倒數數字；下＝暫停｜名單｜下一位｜結束 */
+
+/* 直向、平板一律不顯示新增的專注模式按鈕 */
+#focusListBtn,
+#nextSeatBtn,
+.dial-next-empty { display: none; }
+
+.focus-sheet-backdrop[hidden] { display: none !important; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .app:not([data-mode="idle"]) .timer-view {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    padding: calc(var(--safe-top) + 6px) calc(var(--safe-right) + 6px) calc(var(--safe-bottom) + 6px) calc(var(--safe-left) + 6px);
+  }
+
+  /* 頂端列只留選單鈕，縮小浮在右上角 */
+  .app:not([data-mode="idle"]) .timer-topbar {
+    position: absolute;
+    top: calc(var(--safe-top) + 12px);
+    right: calc(var(--safe-right) + 12px);
+    min-height: 0;
+    z-index: 6;
+  }
+  .app:not([data-mode="idle"]) .header-group-btn { display: none; }
+  .app:not([data-mode="idle"]) #openDrawerBtn { width: 34px; height: 34px; background: var(--surface-soft); }
+  .app:not([data-mode="idle"]) .timer-side { display: none; }
+
+  /* 倒數盤佔滿可視區 */
+  .app:not([data-mode="idle"]) .stage-outer {
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    align-self: stretch;
+    justify-self: stretch;
+    display: flex;
+    min-height: 0;
+    margin: 0;
+  }
+  .app:not([data-mode="idle"]) .stage-canvas { width: 100%; height: 100%; aspect-ratio: auto; }
+  .app:not([data-mode="idle"]) .dial-plate { border-radius: 24px; container-type: normal; }
+  .app:not([data-mode="idle"]) .dial-track { stroke-width: 1.5; }
+  .app:not([data-mode="idle"]) .dial-progress { stroke-width: 6; }
+
+  .app:not([data-mode="idle"]) .dial-inner {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "hint speaker . prog"
+      "clock clock clock clock"
+      "ctrl ctrl ctrl ctrl";
+    align-items: center;
+    padding: 2.5dvh 3vw 3dvh;
+    text-align: left;
+  }
+  .app:not([data-mode="idle"]) .dial-inner > * { flex-shrink: 0; min-width: 0; margin: 0; }
+
+  /* 上列：狀態 · 講者（字高約 7.5vh，不可裁切）＋ 已分享 x / N */
+  .app:not([data-mode="idle"]) .dial-hint {
+    grid-area: hint;
+    font-size: 7.5vh;
+    font-size: 7.5dvh;
+    line-height: 1.2;
+    letter-spacing: .04em;
+    text-indent: 0;
+    white-space: nowrap;
+  }
+  .app:not([data-mode="idle"]) .dial-hint::after { content: "·"; margin: 0 .35em; opacity: .7; }
+  .app:not([data-mode="idle"]) .dial-speaker {
+    grid-area: speaker;
+    font-size: 7.5vh;
+    font-size: 7.5dvh;
+    line-height: 1.2;
+    max-width: none;
+    overflow: visible;
+    white-space: nowrap;
+  }
+  .app:not([data-mode="idle"]) .dial-progress-summary { grid-area: prog; justify-self: end; margin-right: 46px; }
+  .app:not([data-mode="idle"]) .progress-dots { display: none; }
+  .app:not([data-mode="idle"]) .progress-text { font-size: max(12px, 4.6dvh); white-space: nowrap; }
+
+  /* 中列：倒數數字 */
+  .app:not([data-mode="idle"]) .dial-clock {
+    grid-area: clock;
+    justify-self: center;
+    align-self: center;
+    font-size: min(55vh, 22vw);
+    font-size: min(55dvh, 22vw);
+    line-height: .9;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .app[data-mode="over"] .dial-clock { font-size: min(46vh, 18vw); font-size: min(46dvh, 18vw); }
+
+  /* 下列：暫停／繼續｜名單｜下一位 ›｜結束 */
+  .app:not([data-mode="idle"]) .dial-controls {
+    grid-area: ctrl;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+  }
+  .app:not([data-mode="idle"]) .dial-controls > [hidden] { display: none !important; }
+  .app:not([data-mode="idle"]) #pauseBtn { grid-column: 1; }
+  .app:not([data-mode="idle"]) #focusListBtn { grid-column: 2; display: inline-flex; }
+  .app:not([data-mode="idle"]) #nextSeatBtn,
+  .app:not([data-mode="idle"]) #nextCircleBtn,
+  .app:not([data-mode="idle"]) .dial-next-empty { grid-column: 3; justify-self: center; max-width: 100%; }
+  .app:not([data-mode="idle"]) #nextSeatBtn { display: inline-flex; }
+  .app:not([data-mode="idle"]) .dial-next-empty { display: inline-block; font-size: max(14px, 4.4dvh); color: var(--ink2); }
+  .app:not([data-mode="idle"]) #endBtn { grid-column: 4; }
+  .app:not([data-mode="idle"]) .dial-controls .btn-pill {
+    height: max(44px, 12dvh);
+    font-size: max(15px, 4.6dvh);
+    padding: 0 max(16px, 2.6vw);
+    gap: 6px;
+  }
+  .app:not([data-mode="idle"]) #focusListBtn { padding: 0 max(14px, 2vw); }
+  .next-seat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* 名單底部抽屜（不影響計時） */
+  .app[data-sheet="open"]:not([data-mode="idle"]) .timer-side {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: calc(var(--safe-left) + 10px);
+    right: calc(var(--safe-right) + 10px);
+    bottom: 0;
+    max-height: 74dvh;
+    z-index: 31;
+    padding: 18px 12px calc(var(--safe-bottom) + 12px);
+    border-radius: 18px 18px 0 0;
+    background: var(--bg);
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, .32);
+    overflow-y: auto;
+  }
+  .app[data-sheet="open"] .timer-side::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+  .app[data-sheet="open"] .timer-side .quick-split-bar,
+  .app[data-sheet="open"] .timer-side .circle-toolbar,
+  .app[data-sheet="open"] .timer-side .mobile-profile-slot { display: none !important; }
+  .focus-sheet-backdrop { position: fixed; inset: 0; z-index: 30; background: var(--scrim); }
+}
+
+/* 加入主畫面一次性提示 */
+.install-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 12px);
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(92vw, 560px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .3);
+}
+.install-hint-text { margin: 0; flex: 1 1 auto; font-size: 13px; line-height: 1.5; }
+.install-hint-text strong { color: var(--sage); }
+.install-hint .btn-pill { flex: none; height: 36px; padding: 0 14px; font-size: 14px; }

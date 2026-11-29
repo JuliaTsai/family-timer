@@ -1,4 +1,4 @@
-/* 手機橫擺（高度 ≤500px）專用版面：左＝倒數盤（依高度放到最大）、右＝快捷列＋名單（可捲動）
+/* 手機橫拿（高度 ≤520px，不論寬度）待機版面：左＝倒數盤（依高度放到最大）、右＝快捷列＋名單（可捲動）
    其餘手機優化（計時中收起工具列、精簡名單卡片、超時變色）沿用 mobile.css 同一組媒體查詢。
    直式／平板：.timer-side 以 display: contents 透明化，並用 order 維持原本上下順序。 */
 
@@ -11,7 +11,7 @@
 .mobile-seats,
 .mobile-circle-grid { order: 3; }
 
-@media (orientation: landscape) and (max-height: 500px) {
+@media (orientation: landscape) and (max-height: 520px) {
   .timer-view {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -63,44 +63,5 @@
   .mobile-seats .member-card { min-height: 40px; padding: 4px 9px 4px 6px; }
   .mobile-circle-grid { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
   .mobile-num-btn { min-height: 44px; }
-
-  /* ===== 計時進行中（含暫停、超時）：倒數盤滿版，名單收起，結束後才回到雙欄 =====
-     盤面改為隨螢幕拉伸的圓角矩形（約佔畫面 8 成），外框路徑由 dial-shape.js 依實際寬高重算，
-     圓角＝短邊 25%（--dial-r）；字級同時參考盤面寬（cqw）與高（cqh）避免溢出。 */
-  .app:not([data-mode="idle"]) .timer-view { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
-  .app:not([data-mode="idle"]) .timer-topbar { min-height: 32px; }
-  .app:not([data-mode="idle"]) .course-pill { height: 24px; font-size: 13px; }
-  .app:not([data-mode="idle"]) .family-heading { font-size: 15px; }
-  .app:not([data-mode="idle"]) #openDrawerBtn { width: 32px; height: 32px; }
-  .app:not([data-mode="idle"]) .timer-side { display: none; }
-  .app:not([data-mode="idle"]) .stage-outer {
-    grid-column: 1 / -1;
-    align-self: stretch;
-    justify-self: stretch;
-    display: flex;
-    min-height: 0;
-  }
-  .app:not([data-mode="idle"]) .stage-canvas {
-    width: 100%;
-    height: 100%;
-  }
-  .app:not([data-mode="idle"]) .dial-plate {
-    container-type: size;
-    border-radius: var(--dial-r, 25%);
-  }
-  .app:not([data-mode="idle"]) .dial-track { stroke-width: 1.5; }
-  .app:not([data-mode="idle"]) .dial-progress { stroke-width: 6; }
-  .app:not([data-mode="idle"]) .dial-inner { padding: 2.5cqh 6cqw; justify-content: center; }
-  /* 垂直空間預算約 85cqh：子項目一律不被壓縮（避免姓名被裁切），字級以盤面高為主 */
-  .app:not([data-mode="idle"]) .dial-inner > * { flex-shrink: 0; }
-  .app:not([data-mode="idle"]) .dial-hint { font-size: max(12px, min(3.2cqw, 5.5cqh)); line-height: 1.25; }
-  .app:not([data-mode="idle"]) .dial-speaker { font-size: min(7cqw, 11cqh); line-height: 1.25; margin-top: .5cqh; overflow: visible; }
-  .app:not([data-mode="idle"]) .dial-clock { font-size: min(30cqw, 40cqh); line-height: .92; margin-top: .5cqh; }
-  .app:not([data-mode="idle"]) .dial-controls { margin-top: 2cqh; }
-  .app:not([data-mode="idle"]) .btn-dial-primary,
-  .app:not([data-mode="idle"]) .btn-dial-end,
-  .app:not([data-mode="idle"]) .btn-dial-next { height: max(36px, 11cqh); font-size: max(14px, 4.2cqh); padding: 0 max(18px, 4cqw); }
-  .app:not([data-mode="idle"]) .dial-progress-summary { margin-top: 1.5cqh; gap: 0; }
-  .app:not([data-mode="idle"]) .progress-dots { display: none; }
-  .app:not([data-mode="idle"]) .progress-text { font-size: max(11px, 3.8cqh); }
+  /* 計時進行中的「滿版專注模式」見 focus.css */
 }

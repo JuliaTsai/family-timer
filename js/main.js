@@ -3,7 +3,10 @@
 import { Wake } from './audio.js';
 import { decodeAnyHash } from './link-codec.js';
 import { initDialShape } from './dial-shape.js';
+import { initFocusMode } from './focus-mode.js';
+import { initInstallHint } from './install-hint.js';
 import { initOcrModal } from './ocr.js';
+import { initPasteLink } from './paste-link.js';
 import { initSetupView } from './setup-view.js';
 import { createToastController, initShareActions, isSelfSyncedHash, syncUrlHashWithActiveGroup } from './share-link.js';
 import { formatGroupTitle, STORAGE_KEY, Store } from './store.js';
@@ -48,6 +51,7 @@ const engine = createTimerEngine({
   },
   onStateChange: () => {
     if (currentView === 'timer') timerView.renderAll();
+    focusMode.render();
   },
   announce,
 });
@@ -78,10 +82,20 @@ const timerView = initTimerView({
 
 Store.onSave(() => syncUrlHashWithActiveGroup());
 initShareActions({ showToast, announce });
+const focusMode = initFocusMode({ appEl, engine, announce });
+initInstallHint();
+initPasteLink({
+  showToast,
+  onImportHash: (hash) => {
+    engine.clear();
+    if (timerView.isDrawerOpen()) timerView.closeDrawer();
+    if (!consumeIncomingHash(hash, { force: true })) showToast('無法讀取這個分享連結，請重新複製後再試');
+  },
+});
 
-function consumeIncomingHash() {
-  const rawHash = window.location.hash;
-  if (!rawHash || isSelfSyncedHash(rawHash)) return false;
+/** 匯入分享連結（網址列 Hash 或「貼上分享連結」）；force＝略過「本分頁自己同步的 Hash」判斷 */
+function consumeIncomingHash(rawHash = window.location.hash, { force = false } = {}) {
+  if (!rawHash || (!force && isSelfSyncedHash(rawHash))) return false;
   const payload = decodeAnyHash(rawHash);
   if (!payload) return false;
 
@@ -182,3 +196,4 @@ if (!consumeIncomingHash()) {
   }
 }
 syncOfflineBadges();
+focusMode.render();

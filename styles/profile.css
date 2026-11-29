@@ -235,7 +235,7 @@
   }
 }
 
-@media (max-width: 700px), (orientation: landscape) and (max-height: 500px) {
+@media (max-width: 700px), (orientation: landscape) and (max-height: 520px) {
   .dial-profile-wrap {
     display: none !important;
   }

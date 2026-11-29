@@ -6,7 +6,7 @@ import { createIcon } from './icons.js';
 import { isLockedRoleIndex } from './store.js';
 
 /** 手機版面判斷（直式窄螢幕或橫擺矮螢幕），須與 CSS 媒體查詢一致 */
-const COMPACT_QUERY = '(max-width: 700px), (orientation: landscape) and (max-height: 500px)';
+const COMPACT_QUERY = '(max-width: 700px), (orientation: landscape) and (max-height: 520px)';
 export function isCompactLayout() {
   return typeof window.matchMedia === 'function' ? window.matchMedia(COMPACT_QUERY).matches : window.innerWidth <= 700;
 }
