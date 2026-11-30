@@ -3,6 +3,7 @@
 import { Wake } from './audio.js';
 import { decodeAnyHash } from './link-codec.js';
 import { initDialShape } from './dial-shape.js';
+import { initDialPie } from './dial-pie.js';
 import { initFocusMode } from './focus-mode.js';
 import { initInstallHint } from './install-hint.js';
 import { initOcrModal } from './ocr.js';
@@ -29,6 +30,7 @@ function announce(msg) {
 }
 
 initDialShape(document.getElementById('dialPlate'));
+const updatePie = initDialPie(document.getElementById('dialPlate'));
 
 let currentView = 'timer';
 
@@ -48,9 +50,12 @@ function switchView(view) {
 const engine = createTimerEngine({
   onTick: () => {
     if (currentView === 'timer') timerView.renderClockOnly();
+    updatePie(engine.computeClock());
+    focusMode.render();
   },
   onStateChange: () => {
     if (currentView === 'timer') timerView.renderAll();
+    updatePie(engine.computeClock());
     focusMode.render();
   },
   announce,

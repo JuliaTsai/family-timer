@@ -104,15 +104,15 @@ export function renderProfileCard(container, seat, familyStr, { pinned = false, 
   if (roleText) {
     const pill = document.createElement('span');
     pill.className = 'role-pill prof-role-pill' + (seat.role?.startsWith('A') ? ' role-pill-angel' : '');
+    pill.dataset.role = seat.role;
     pill.textContent = roleText;
     titleWrap.appendChild(pill);
   }
   const nameEl = document.createElement('strong');
   nameEl.className = 'prof-name';
   nameEl.textContent = seat.name;
+  if (seat.gender) nameEl.dataset.gender = seat.gender;
   titleWrap.appendChild(nameEl);
-  if (seat.gender === 'F') titleWrap.appendChild(createIcon('female', { size: 18, className: 'seat-gender is-f' }));
-  if (seat.gender === 'M') titleWrap.appendChild(createIcon('male', { size: 18, className: 'seat-gender is-m' }));
 
   const actionsWrap = document.createElement('div');
   actionsWrap.className = 'prof-actions';

@@ -1,123 +1,38 @@
-/* 手機橫拿「滿版專注模式」（計時進行中：ok／warn／over，含暫停）＋ 名單底部抽屜 ＋ 加入主畫面提示
-   觸發：(orientation: landscape) and (max-height: 520px) 且 .app[data-mode] ≠ idle
-   版面三列：上＝「狀態 · 講者」＋右側「已分享 x / N」；中＝倒數數字；下＝暫停｜名單｜下一位｜結束 */
+/* 手機計時中版面（直向＋橫拿）：按鈕移出盤面、名單收合、名單底部抽屜 ＋ 加入主畫面提示
+   觸發：(max-width: 700px) 或 (orientation: landscape) and (max-height: 520px)，且 .app[data-mode] ≠ idle
+   - 直向：盤面左右只留 8px；盤面下方一列「暫停｜下一位 {名字} ›｜結束」；12 人名單收成一行淡色小字，點擊展開抽屜
+   - 橫拿：上＝組名與狀態小字；左＝倒數盤（佔滿）；右＝直排按鈕（暫停／名單／下一位／結束） */
 
-/* 直向、平板一律不顯示新增的專注模式按鈕 */
 #focusListBtn,
 #nextSeatBtn,
 .dial-next-empty { display: none; }
 
 .focus-sheet-backdrop[hidden] { display: none !important; }
 
-@media (orientation: landscape) and (max-height: 520px) {
-  .app:not([data-mode="idle"]) .timer-view {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    padding: calc(var(--safe-top) + 6px) calc(var(--safe-right) + 6px) calc(var(--safe-bottom) + 6px) calc(var(--safe-left) + 6px);
-  }
+@media (max-width: 700px), (orientation: landscape) and (max-height: 520px) {
+  .app:not([data-mode="idle"]) .timer-view { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+  .app:not([data-mode="idle"]) .timer-topbar { flex-wrap: nowrap; position: static; }
+  .app:not([data-mode="idle"]) .header-group-btn { display: inline-flex; max-width: 55%; }
+  .app:not([data-mode="idle"]) .timer-topbar-right { width: auto; order: 0; flex: none; }
+  .app:not([data-mode="idle"]) #openDrawerBtn { position: static; width: 36px; height: 36px; }
 
-  /* 頂端列只留選單鈕，縮小浮在右上角 */
-  .app:not([data-mode="idle"]) .timer-topbar {
-    position: absolute;
-    top: calc(var(--safe-top) + 12px);
-    right: calc(var(--safe-right) + 12px);
-    min-height: 0;
-    z-index: 6;
-  }
-  .app:not([data-mode="idle"]) .header-group-btn { display: none; }
-  .app:not([data-mode="idle"]) #openDrawerBtn { width: 34px; height: 34px; background: var(--surface-soft); }
-  .app:not([data-mode="idle"]) .timer-side { display: none; }
-
-  /* 倒數盤佔滿可視區 */
-  .app:not([data-mode="idle"]) .stage-outer {
-    grid-row: 1 / -1;
-    grid-column: 1 / -1;
-    align-self: stretch;
-    justify-self: stretch;
+  .app:not([data-mode="idle"]) .stage-outer { margin: 0; min-height: 0; display: flex; align-self: stretch; }
+  .app:not([data-mode="idle"]) .stage-canvas {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
     display: flex;
-    min-height: 0;
-    margin: 0;
+    gap: 8px;
+    transform: none !important;
   }
-  .app:not([data-mode="idle"]) .stage-canvas { width: 100%; height: 100%; aspect-ratio: auto; }
-  .app:not([data-mode="idle"]) .dial-plate { border-radius: 24px; container-type: normal; }
-  .app:not([data-mode="idle"]) .dial-track { stroke-width: 1.5; }
-  .app:not([data-mode="idle"]) .dial-progress { stroke-width: 6; }
+  .app:not([data-mode="idle"]) .dial-plate { position: relative; left: 0; top: 0; border-radius: 24px; min-width: 0; min-height: 0; }
 
-  .app:not([data-mode="idle"]) .dial-inner {
-    display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "hint speaker . prog"
-      "clock clock clock clock"
-      "ctrl ctrl ctrl ctrl";
-    align-items: center;
-    padding: 2.5dvh 3vw 3dvh;
-    text-align: left;
-  }
-  .app:not([data-mode="idle"]) .dial-inner > * { flex-shrink: 0; min-width: 0; margin: 0; }
-
-  /* 上列：狀態 · 講者（字高約 7.5vh，不可裁切）＋ 已分享 x / N */
-  .app:not([data-mode="idle"]) .dial-hint {
-    grid-area: hint;
-    font-size: 7.5vh;
-    font-size: 7.5dvh;
-    line-height: 1.2;
-    letter-spacing: .04em;
-    text-indent: 0;
-    white-space: nowrap;
-  }
-  .app:not([data-mode="idle"]) .dial-hint::after { content: "·"; margin: 0 .35em; opacity: .7; }
-  .app:not([data-mode="idle"]) .dial-speaker {
-    grid-area: speaker;
-    font-size: 7.5vh;
-    font-size: 7.5dvh;
-    line-height: 1.2;
-    max-width: none;
-    overflow: visible;
-    white-space: nowrap;
-  }
-  .app:not([data-mode="idle"]) .dial-progress-summary { grid-area: prog; justify-self: end; margin-right: 46px; }
-  .app:not([data-mode="idle"]) .progress-dots { display: none; }
-  .app:not([data-mode="idle"]) .progress-text { font-size: max(12px, 4.6dvh); white-space: nowrap; }
-
-  /* 中列：倒數數字 */
-  .app:not([data-mode="idle"]) .dial-clock {
-    grid-area: clock;
-    justify-self: center;
-    align-self: center;
-    font-size: min(55vh, 22vw);
-    font-size: min(55dvh, 22vw);
-    line-height: .9;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .app[data-mode="over"] .dial-clock { font-size: min(46vh, 18vw); font-size: min(46dvh, 18vw); }
-
-  /* 下列：暫停／繼續｜名單｜下一位 ›｜結束 */
-  .app:not([data-mode="idle"]) .dial-controls {
-    grid-area: ctrl;
-    display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
-  }
-  .app:not([data-mode="idle"]) .dial-controls > [hidden] { display: none !important; }
-  .app:not([data-mode="idle"]) #pauseBtn { grid-column: 1; }
-  .app:not([data-mode="idle"]) #focusListBtn { grid-column: 2; display: inline-flex; }
-  .app:not([data-mode="idle"]) #nextSeatBtn,
-  .app:not([data-mode="idle"]) #nextCircleBtn,
-  .app:not([data-mode="idle"]) .dial-next-empty { grid-column: 3; justify-self: center; max-width: 100%; }
-  .app:not([data-mode="idle"]) #nextSeatBtn { display: inline-flex; }
-  .app:not([data-mode="idle"]) .dial-next-empty { display: inline-block; font-size: max(14px, 4.4dvh); color: var(--ink2); }
-  .app:not([data-mode="idle"]) #endBtn { grid-column: 4; }
-  .app:not([data-mode="idle"]) .dial-controls .btn-pill {
-    height: max(44px, 12dvh);
-    font-size: max(15px, 4.6dvh);
-    padding: 0 max(16px, 2.6vw);
-    gap: 6px;
-  }
-  .app:not([data-mode="idle"]) #focusListBtn { padding: 0 max(14px, 2vw); }
+  /* 盤面外的按鈕列 */
+  .app:not([data-mode="idle"]) #dialControls { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; flex: none; }
+  .app:not([data-mode="idle"]) #dialControls > [hidden] { display: none !important; }
+  .app:not([data-mode="idle"]) #dialControls .btn-pill { height: 48px; padding: 0 16px; font-size: 15px; gap: 6px; }
+  .app:not([data-mode="idle"]) #nextSeatBtn { display: inline-flex; min-width: 0; }
+  .app:not([data-mode="idle"]) .dial-next-empty { display: inline-block; font-size: 14px; color: var(--ink2); white-space: nowrap; }
   .next-seat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* 名單底部抽屜（不影響計時） */
@@ -125,8 +40,8 @@
     display: flex;
     flex-direction: column;
     position: fixed;
-    left: calc(var(--safe-left) + 10px);
-    right: calc(var(--safe-right) + 10px);
+    left: calc(var(--safe-left) + 8px);
+    right: calc(var(--safe-right) + 8px);
     bottom: 0;
     max-height: 74dvh;
     z-index: 31;
@@ -151,9 +66,70 @@
   .app[data-sheet="open"] .timer-side .circle-toolbar,
   .app[data-sheet="open"] .timer-side .mobile-profile-slot { display: none !important; }
   .focus-sheet-backdrop { position: fixed; inset: 0; z-index: 30; background: var(--scrim); }
-
-  /* 計時中不顯示加入主畫面提示，避免擋住按鈕；回到待機時才出現 */
   .app:not([data-mode="idle"]) ~ .install-hint { display: none; }
+}
+
+/* ===== 手機直向 ===== */
+@media (max-width: 700px) and (orientation: portrait) {
+  .app:not([data-mode="idle"]) .timer-view { padding: calc(var(--safe-top) + 8px) 8px calc(var(--safe-bottom) + 10px); gap: 8px; }
+  .app:not([data-mode="idle"]) .stage-outer { flex: 1 1 auto; }
+  .app:not([data-mode="idle"]) .stage-canvas { flex-direction: column; justify-content: center; }
+  .app:not([data-mode="idle"]) .dial-plate { width: 100%; height: auto; aspect-ratio: 1 / 1.05; flex: 0 1 auto; }
+  .app:not([data-mode="idle"]) #dialControls { width: 100%; }
+  .app:not([data-mode="idle"]) #dialControls #nextSeatBtn,
+  .app:not([data-mode="idle"]) #dialControls #nextCircleBtn { flex: 1 1 auto; justify-content: center; }
+  .app:not([data-mode="idle"]) #focusListBtn { display: none !important; }
+
+  /* 12 人名單收成盤面下方一行淡色小字（含徽章與性別色），點擊展開完整名單抽屜 */
+  .app:not([data-mode="idle"]):not([data-sheet="open"]) #mobileSeatList {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow: hidden;
+    padding: 6px 4px 2px;
+    cursor: pointer;
+    -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent);
+    mask-image: linear-gradient(90deg, #000 86%, transparent);
+  }
+  .app:not([data-mode="idle"]):not([data-sheet="open"]) #mobileSeatList .member-card {
+    flex: none;
+    min-height: 0;
+    padding: 0;
+    gap: 4px;
+    border: 0;
+    border-radius: 8px;
+  }
+  .app:not([data-mode="idle"]):not([data-sheet="open"]) #mobileSeatList .member-card.is-current {
+    padding: 2px 6px;
+    border: 1px solid var(--sage);
+    box-shadow: none;
+  }
+  .app:not([data-mode="idle"]):not([data-sheet="open"]) #mobileSeatList .member-info { flex-direction: row; align-items: center; gap: 4px; }
+  .app:not([data-mode="idle"]):not([data-sheet="open"]) #mobileSeatList .member-slot-badge { height: 18px; min-width: 0; padding: 0 5px; font-size: 10px; }
+  .app:not([data-mode="idle"]):not([data-sheet="open"]) #mobileSeatList .member-slot-badge:not([data-role]) { display: none; }
+  .app:not([data-mode="idle"]):not([data-sheet="open"]) #mobileSeatList .member-name { font-size: 14px; font-weight: 500; }
+  .app:not([data-mode="idle"]):not([data-sheet="open"]) #mobileSeatList .member-state-tag { display: none !important; }
+}
+
+/* ===== 手機橫拿 ===== */
+@media (orientation: landscape) and (max-height: 520px) {
+  .app:not([data-mode="idle"]) .timer-view {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 4px;
+    padding: calc(var(--safe-top) + 4px) calc(var(--safe-right) + 8px) calc(var(--safe-bottom) + 6px) calc(var(--safe-left) + 8px);
+  }
+  .app:not([data-mode="idle"]) .timer-topbar { grid-column: 1 / -1; grid-row: 1; min-height: 32px; }
+  .app:not([data-mode="idle"]) #openDrawerBtn { width: 32px; height: 32px; }
+  .app:not([data-mode="idle"]) .timer-side { display: none; }
+  .app:not([data-mode="idle"]) .stage-outer { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
+  .app:not([data-mode="idle"]) .stage-canvas { flex-direction: row; }
+  .app:not([data-mode="idle"]) .dial-plate { flex: 1 1 auto; height: 100%; }
+  .app:not([data-mode="idle"]) #dialControls { flex-direction: column; justify-content: center; align-items: stretch; width: 172px; }
+  .app:not([data-mode="idle"]) #dialControls .btn-pill { width: 100%; justify-content: center; height: max(44px, 13dvh); }
+  .app:not([data-mode="idle"]) #focusListBtn { display: inline-flex; }
+  .app:not([data-mode="idle"]) .dial-next-empty { text-align: center; }
 }
 
 /* 加入主畫面一次性提示 */

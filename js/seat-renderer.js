@@ -58,6 +58,7 @@ export function renderRingSeatButton(btn, seat, idx, { isTableActive, activeIdx,
   const nameSpan = document.createElement('span');
   nameSpan.className = 'seat-name-text';
   nameSpan.textContent = seat.name;
+  if (seat.gender) nameSpan.dataset.gender = seat.gender;
   if (seat.name.length >= 5) nameSpan.dataset.long = 'true';
 
   const genderIcon = seat.gender === 'F'
@@ -70,6 +71,7 @@ export function renderRingSeatButton(btn, seat, idx, { isTableActive, activeIdx,
     if (!roleLabel) return null;
     const pill = document.createElement('span');
     pill.className = 'role-pill' + (seat.role?.startsWith('A') ? ' role-pill-angel' : '');
+    pill.dataset.role = seat.role;
     pill.textContent = arranging && cfg.locked ? `${roleLabel} · 固定` : roleLabel;
     return pill;
   };
@@ -131,6 +133,7 @@ export function buildMemberListCard(seat, idx, isTableActive, activeIdx, running
 
   const badge = document.createElement('span');
   badge.className = 'member-slot-badge' + (seat.role?.startsWith('A') ? ' is-angel-badge' : '');
+  if (roleLabel) badge.dataset.role = seat.role;
   badge.textContent = roleLabel || String(idx + 1);
 
   const info = document.createElement('span');
@@ -140,6 +143,7 @@ export function buildMemberListCard(seat, idx, isTableActive, activeIdx, running
   const nm = document.createElement('span');
   nm.className = 'member-name';
   nm.textContent = seat.name;
+  if (seat.gender) nm.dataset.gender = seat.gender;
   nameRow.appendChild(nm);
   if (seat.gender === 'F') nameRow.appendChild(createIcon('female', { size: 17, className: 'seat-gender is-f' }));
   if (seat.gender === 'M') nameRow.appendChild(createIcon('male', { size: 17, className: 'seat-gender is-m' }));

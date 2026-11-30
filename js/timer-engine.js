@@ -10,7 +10,7 @@ const TICK_MS = 180;
 export function fmtClock(totalSec) {
   const m = Math.floor(totalSec / 60);
   const s = totalSec % 60;
-  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  return String(m) + ':' + String(s).padStart(2, '0');
 }
 
 /** 計算圍圈模式下第 pos 個圓點對應的分享順位標籤（以 0=家長 為第 1 位，依順／逆時針編號） */

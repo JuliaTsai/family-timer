@@ -28,7 +28,7 @@ function cornerRadius(plate, w, h) {
 export function initDialShape(plate) {
   const svg = plate?.querySelector('.dial-svg');
   if (!svg) return () => {};
-  const paths = svg.querySelectorAll('path');
+  const paths = svg.querySelectorAll('.dial-track, .dial-progress');
   let lastKey = '';
 
   const fit = () => {

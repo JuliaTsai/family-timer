@@ -15,6 +15,8 @@
   --f-soft: rgba(169, 95, 107, .14);
   --m: #4F718C;
   --m-soft: rgba(79, 113, 140, .14);
+  --gender-f: #A8707C;   /* 姓名文字性別色：低彩度柔和粉 */
+  --gender-m: #5F7A93;   /* 姓名文字性別色：低彩度柔和藍 */
   --warn: #C08347;
   --warn-halo: rgba(192, 131, 71, .20);
   --over: #C0604A;
@@ -63,6 +65,8 @@
     --f-soft: rgba(215, 154, 165, .16);
     --m: #92B4CF;
     --m-soft: rgba(146, 180, 207, .16);
+    --gender-f: #DDB0BA;
+    --gender-m: #A9C0D6;
     --warn: #DDA56B;
     --warn-halo: rgba(221, 165, 107, .22);
     --over: #DF7F69;

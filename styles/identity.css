@@ -1,0 +1,30 @@
+/* 身分徽章與姓名性別色（全站適用）
+   - 家長／副家長／小天使：統一為中性細框小膠囊（--line 邊框、--ink2 文字），只靠文字區分；家長以淡底強調
+   - 性別：不再顯示 ♀♂ 符號，改以姓名文字本身的柔和粉／藍（--gender-f / --gender-m）
+   - 綠、橘、紅（--sage / --warn / --over）只保留給計時狀態 */
+
+.seat-gender { display: none !important; }
+
+.seat-name-text[data-gender="F"],
+.member-name[data-gender="F"],
+.prof-name[data-gender="F"] { color: var(--gender-f); }
+
+.seat-name-text[data-gender="M"],
+.member-name[data-gender="M"],
+.prof-name[data-gender="M"] { color: var(--gender-m); }
+
+.role-pill,
+.role-pill.role-pill-angel,
+.role-pill.prof-role-pill,
+.member-slot-badge[data-role],
+.member-slot-badge.is-angel-badge[data-role] {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink2);
+}
+
+.role-pill[data-role="P"],
+.member-slot-badge[data-role="P"] {
+  background: var(--line);
+  color: var(--ink);
+}

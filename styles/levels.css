@@ -1,0 +1,116 @@
+/* 計時中「聚焦」三層級（只在 .app[data-mode] = ok / warn / over 生效；idle 與排座位維持原樣）
+   第一層：倒數（大面積扇形＋粗體數字）　第二層：講者　第三層：其他（淡化） */
+
+/* ===== 第一層：扇形進度與數字 ===== */
+.dial-pie { display: none; }
+.app:not([data-mode="idle"]) .dial-pie { display: block; fill: var(--sage); fill-opacity: .38; }
+.app[data-mode="warn"] .dial-pie { fill: var(--warn); fill-opacity: .38; }
+.app[data-mode="over"] .dial-pie { fill: var(--over); fill-opacity: .42; }
+.app:not([data-mode="idle"]) .dial-plate { overflow: hidden; container-type: size; }
+.app:not([data-mode="idle"]) .dial-progress { stroke-width: 2; }
+
+/* 盤面內只留「講者名＋數字」 */
+.app:not([data-mode="idle"]) .dial-inner .dial-hint,
+.app:not([data-mode="idle"]) .dial-inner .dial-progress-summary { display: none; }
+.app:not([data-mode="idle"]) .dial-inner { padding: 4cqh 4cqw; gap: 1cqh; justify-content: center; }
+.app:not([data-mode="idle"]) .dial-inner > * { flex-shrink: 0; }
+.app:not([data-mode="idle"]) .dial-speaker {
+  font-size: min(8cqh, 9cqw);
+  line-height: 1.25;
+  font-weight: 500;
+  margin: 0;
+  max-width: 100%;
+  overflow: visible;
+  white-space: nowrap;
+}
+.app:not([data-mode="idle"]) .dial-clock {
+  font-size: min(48cqh, 30cqw);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+  line-height: .95;
+  margin: 0;
+  white-space: nowrap;
+}
+.app[data-mode="over"] .dial-clock { font-size: min(42cqh, 25cqw); }
+
+/* ===== 頂端列：組名淡色小字＋狀態小字＋選單鈕 ===== */
+.focus-status { display: none; }
+.app:not([data-mode="idle"]) .timer-topbar { min-height: 36px; gap: 10px; }
+.app:not([data-mode="idle"]) .timer-topbar-right > :not(#openDrawerBtn) { display: none; }
+.app:not([data-mode="idle"]) .timer-topbar-right { margin-left: auto; }
+.app:not([data-mode="idle"]) .header-group-btn { flex: none; padding: 0; gap: 8px; }
+.app:not([data-mode="idle"]) .course-pill { height: 22px; padding: 0 8px; font-size: 12px; color: var(--ink2); border-color: var(--line-strong); }
+.app:not([data-mode="idle"]) .family-heading { font-size: 14px; font-weight: 500; color: var(--ink2); }
+.app:not([data-mode="idle"]) .focus-status {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink2);
+  letter-spacing: .04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app[data-mode="warn"] .focus-status { color: var(--warn); }
+.app[data-mode="over"] .focus-status { color: var(--over-text); }
+
+/* ===== 第三層：其他座位淡化（桌次圓桌座位與手機名單；設定抽屜不受影響） ===== */
+.app:not([data-mode="idle"]) .ring-seat:not(.is-current) { opacity: .7; }
+.app:not([data-mode="idle"]) .ring-seat.is-done:not(.is-current) { opacity: .35; }
+.app:not([data-mode="idle"]) .ring-seat.is-done .seat-name-text { text-decoration: line-through; }
+.app:not([data-mode="idle"]):not([data-sheet="open"]) #mobileSeatList .member-card:not(.is-current) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  opacity: .7;
+}
+.app:not([data-mode="idle"]):not([data-sheet="open"]) #mobileSeatList .member-card.is-done { opacity: .35; border-style: solid; }
+.app:not([data-mode="idle"]) #mobileSeatList .member-card.is-done .member-name { text-decoration: line-through; }
+.app:not([data-mode="idle"]) #mobileSeatList .member-state-tag { display: none !important; }
+.app:not([data-mode="idle"]) #mobileSeatList .member-card.is-current .member-state-tag { display: inline-flex !important; }
+
+/* 下一位尚未分享者：卡片旁小字「下一位」 */
+.app:not([data-mode="idle"]) .is-next-seat::after {
+  content: "下一位";
+  flex: none;
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--ink2);
+}
+.app:not([data-mode="idle"]) .ring-seat.is-next-seat { opacity: 1; }
+
+/* ===== 平板（圓桌畫布）：按鈕縮成盤面下緣左右兩側的小字；桌次模式座位貼齊四邊、盤面放大 ===== */
+@media (min-width: 701px) and (min-height: 521px), (min-width: 701px) and (orientation: portrait) {
+  .app:not([data-mode="idle"]) #dialControls {
+    position: absolute;
+    left: 240px;
+    top: 636px;
+    width: 480px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    z-index: 3;
+  }
+  .app:not([data-mode="idle"]) #dialControls > [hidden],
+  #focusListBtn, #nextSeatBtn, .dial-next-empty { display: none !important; }
+  .app:not([data-mode="idle"]) #dialControls .btn-pill {
+    height: 34px;
+    padding: 0 6px;
+    border: 0;
+    background: transparent;
+    color: var(--ink2);
+    font-size: 18px;
+    gap: 6px;
+  }
+  .app[data-mode="over"] #dialControls .btn-dial-end { color: var(--over-text); background: transparent; padding: 0 6px; }
+  .app:not([data-mode="idle"]) #nextCircleBtn { margin: 0 auto; }
+
+  .app:not([data-mode="idle"])[data-share-mode="table"] .dial-plate { left: 170px; top: 62px; width: 620px; height: 640px; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] #dialControls { left: 170px; top: 708px; width: 620px; }
+}

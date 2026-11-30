@@ -1,8 +1,13 @@
-/* 手機橫拿「滿版專注模式」的互動：下一位（桌次依座位順序）、名單底部抽屜
-   版面由 styles/focus.css 控制；直向與平板不顯示這些按鈕。 */
+/* 計時中「聚焦」互動（各裝置共用；版面由 styles/levels.css、focus.css 控制）：
+   - 把暫停／結束等按鈕移出盤面（放在盤面正下方或兩側）
+   - 頂端小字：「{狀態} · 已分享 x / N」
+   - 下一位：桌次依座位順序跳到下一位尚未分享者，並在其卡片旁標「下一位」
+   - 名單抽屜：手機直向點盤面下方的名單小字列、橫拿點「名單」按鈕即展開，不影響計時 */
 
 import { createIcon } from './icons.js';
 import { Store } from './store.js';
+
+const PORTRAIT_PHONE = '(max-width: 700px) and (orientation: portrait)';
 
 /** 依座位順序（1→12 循環）找 fromIdx 之後第一位有名字且尚未分享的人；找不到回傳 -1 */
 export function findNextSeatIndex(group, fromIdx) {
@@ -16,36 +21,49 @@ export function findNextSeatIndex(group, fromIdx) {
   return -1;
 }
 
+function makeBtn(id, cls, label) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.id = id;
+  b.className = cls;
+  if (label) b.setAttribute('aria-label', label);
+  return b;
+}
+
 export function initFocusMode({ appEl, engine, announce }) {
   const controls = document.getElementById('dialControls');
   const endBtn = document.getElementById('endBtn');
   const nextCircleBtn = document.getElementById('nextCircleBtn');
-  if (!controls || !endBtn) return { render() {}, closeSheet() {} };
+  const stageCanvas = document.getElementById('stageCanvas');
+  const seatList = document.getElementById('mobileSeatList');
+  const hintEl = document.getElementById('dialHint');
+  const progressEl = document.getElementById('progressSummary');
+  if (!controls || !endBtn || !stageCanvas) return { render() {}, closeSheet() {} };
 
-  const listBtn = document.createElement('button');
-  listBtn.type = 'button';
-  listBtn.id = 'focusListBtn';
-  listBtn.className = 'btn-pill btn-dial-end';
-  listBtn.setAttribute('aria-label', '開啟名單（不影響計時）');
+  // 按鈕移出盤面：成為盤面（.dial-plate）的下一個兄弟元素
+  stageCanvas.appendChild(controls);
+
+  const listBtn = makeBtn('focusListBtn', 'btn-pill btn-dial-end', '開啟名單（不影響計時）');
   listBtn.append(createIcon('menu', { size: 16 }), document.createTextNode('名單'));
-
-  const nextBtn = document.createElement('button');
-  nextBtn.type = 'button';
-  nextBtn.id = 'nextSeatBtn';
-  nextBtn.className = 'btn-pill btn-dial-next';
+  const nextBtn = makeBtn('nextSeatBtn', 'btn-pill btn-dial-next');
   nextBtn.hidden = true;
   const nextLabel = document.createElement('span');
   nextLabel.className = 'next-seat-label';
   nextBtn.appendChild(nextLabel);
-
   const emptyEl = document.createElement('span');
   emptyEl.className = 'dial-next-empty';
   emptyEl.textContent = '全部分享完畢';
   emptyEl.hidden = true;
-
   controls.insertBefore(listBtn, nextCircleBtn || endBtn);
   controls.insertBefore(nextBtn, endBtn);
   controls.insertBefore(emptyEl, endBtn);
+
+  // 頂端小字狀態列（計時中才顯示）
+  const statusEl = document.createElement('span');
+  statusEl.id = 'focusStatus';
+  statusEl.className = 'focus-status';
+  statusEl.setAttribute('aria-hidden', 'true');
+  document.getElementById('headerGroupTrigger')?.after(statusEl);
 
   const backdrop = document.createElement('div');
   backdrop.className = 'focus-sheet-backdrop';
@@ -60,9 +78,18 @@ export function initFocusMode({ appEl, engine, announce }) {
   }
 
   const currentTableIdx = () => (engine.activeTargetKind() === 'table' ? engine.activeSlotIndex() : -1);
+  const isPortraitPhone = () => typeof window.matchMedia === 'function' && window.matchMedia(PORTRAIT_PHONE).matches;
 
   listBtn.addEventListener('click', () => setSheet(appEl.dataset.sheet !== 'open'));
   backdrop.addEventListener('click', () => setSheet(false));
+
+  // 手機直向計時中：盤面下方的名單小字列，點一下先展開完整名單抽屜（不直接換人）
+  seatList?.addEventListener('click', (e) => {
+    if (!engine.isActive() || appEl.dataset.sheet === 'open' || !isPortraitPhone()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setSheet(true);
+  }, true);
   ['mobileSeatList', 'mobileCircleGrid'].forEach((id) => {
     document.getElementById(id)?.addEventListener('click', (e) => {
       if (appEl.dataset.sheet === 'open' && e.target.closest('button')) setTimeout(() => setSheet(false), 60);
@@ -77,19 +104,32 @@ export function initFocusMode({ appEl, engine, announce }) {
     announce(`下一位：${g.seats[nxt].name}`);
   });
 
+  function markNext(idx) {
+    document.querySelectorAll('.is-next-seat').forEach((el) => el.classList.remove('is-next-seat'));
+    if (idx < 0) return;
+    document.querySelectorAll(`#mobileSeatList .member-card[data-index="${idx}"], button.ring-seat[data-index="${idx}"]`)
+      .forEach((el) => el.classList.add('is-next-seat'));
+  }
+
   function render() {
     const g = Store.getActiveGroup();
-    if (!engine.isActive()) setSheet(false);
-    if (g.shareMode === 'circle') {
+    const active = engine.isActive();
+    if (!active) setSheet(false);
+    statusEl.textContent = active ? `${hintEl?.textContent || ''} · ${progressEl?.textContent || ''}` : '';
+
+    if (g.shareMode === 'circle' || !active) {
       nextBtn.hidden = true;
       emptyEl.hidden = true;
+      markNext(-1);
       return;
     }
     const nxt = findNextSeatIndex(g, currentTableIdx());
     nextBtn.hidden = nxt < 0;
     emptyEl.hidden = nxt >= 0;
+    markNext(nxt);
     if (nxt >= 0) {
-      nextLabel.textContent = `下一位：${g.seats[nxt].name} ›`;
+      const label = `下一位 ${g.seats[nxt].name} ›`;
+      if (nextLabel.textContent !== label) nextLabel.textContent = label;
       nextBtn.setAttribute('aria-label', `結束目前講者，開始下一位：${g.seats[nxt].name}`);
     }
   }

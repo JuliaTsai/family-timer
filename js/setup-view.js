@@ -170,7 +170,7 @@ export function initSetupView({ root, pasteModal, onOpenOcr, onStartTable, onSta
     leadLabel.replaceChildren();
     if (roleText) {
       const pill = document.createElement('span');
-      pill.className = 'role-pill' + (seat.role.startsWith('A') ? ' role-pill-angel' : '');
+      pill.className = 'role-pill' + (seat.role.startsWith('A') ? ' role-pill-angel' : ''); pill.dataset.role = seat.role;
       pill.textContent = roleText;
       leadLabel.appendChild(pill);
     } else {

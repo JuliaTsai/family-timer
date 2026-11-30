@@ -1,0 +1,40 @@
+/* 平板桌次模式・計時中：座位改為貼齊畫布四邊的小字（第三層），把中間讓給放大的倒數盤
+   座位座標原本由 JS 以 inline style 寫入（seat-renderer.js TABLE_SEAT_COORDS），此處計時中以 !important 覆寫 */
+
+@media (min-width: 701px) and (min-height: 521px), (min-width: 701px) and (orientation: portrait) {
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat-top,
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat-bottom {
+    width: 200px;
+    height: 44px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 6px;
+  }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat-left,
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat-right {
+    width: 150px;
+    min-height: 44px;
+    gap: 6px;
+  }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat:not(.is-current) .seat-dot { display: none; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .seat-role-slot,
+  .app:not([data-mode="idle"])[data-share-mode="table"] .seat-name-line { height: auto; margin: 0; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat-top .seat-dot { margin: 0; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .seat-side-stack { flex-direction: row; align-items: center; gap: 6px; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .seat-name-text { font-size: 20px; line-height: 26px; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .seat-name-text[data-long="true"] { font-size: 17px; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat .role-pill { height: 20px; padding: 0 7px; font-size: 11px; letter-spacing: .04em; }
+
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="0"]  { left: 380px !important; top: 750px !important; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="1"]  { left: 380px !important; top: 6px !important; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="2"]  { left: 150px !important; top: 750px !important; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="3"]  { left: 4px !important; top: 520px !important; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="4"]  { left: 4px !important; top: 380px !important; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="5"]  { left: 4px !important; top: 240px !important; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="6"]  { left: 150px !important; top: 6px !important; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="7"]  { left: 610px !important; top: 6px !important; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="8"]  { left: 806px !important; top: 240px !important; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="9"]  { left: 806px !important; top: 380px !important; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="10"] { left: 806px !important; top: 520px !important; }
+  .app:not([data-mode="idle"])[data-share-mode="table"] .ring-seat[data-index="11"] { left: 610px !important; top: 750px !important; }
+}
