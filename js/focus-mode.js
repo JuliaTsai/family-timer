@@ -40,8 +40,20 @@ export function initFocusMode({ appEl, engine, announce }) {
   const progressEl = document.getElementById('progressSummary');
   if (!controls || !endBtn || !stageCanvas) return { render() {}, closeSheet() {} };
 
-  // 按鈕移出盤面：成為盤面（.dial-plate）的下一個兄弟元素
-  stageCanvas.appendChild(controls);
+  // 按鈕位置：手機（直向／橫拿）移出盤面成為盤面的下一個兄弟元素；平板放回盤面內、緊接在數字之下
+  const COMPACT_QUERY = '(max-width: 700px), (orientation: landscape) and (max-height: 520px)';
+  const inPlateAnchor = document.getElementById('circleIdleStartBtn');
+  const placeControls = () => {
+    const compact = typeof window.matchMedia === 'function' && window.matchMedia(COMPACT_QUERY).matches;
+    if (compact && controls.parentElement !== stageCanvas) stageCanvas.appendChild(controls);
+    else if (!compact && inPlateAnchor && controls.previousElementSibling !== inPlateAnchor) inPlateAnchor.after(controls);
+  };
+  placeControls();
+  if (typeof window.matchMedia === 'function') {
+    const mql = window.matchMedia(COMPACT_QUERY);
+    if (typeof mql.addEventListener === 'function') mql.addEventListener('change', placeControls);
+    else if (typeof mql.addListener === 'function') mql.addListener(placeControls);
+  }
 
   const listBtn = makeBtn('focusListBtn', 'btn-pill btn-dial-end', '開啟名單（不影響計時）');
   listBtn.append(createIcon('menu', { size: 16 }), document.createTextNode('名單'));

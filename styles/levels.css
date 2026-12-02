@@ -83,34 +83,23 @@
 }
 .app:not([data-mode="idle"]) .ring-seat.is-next-seat { opacity: 1; }
 
-/* ===== 平板（圓桌畫布）：按鈕縮成盤面下緣左右兩側的小字；桌次模式座位貼齊四邊、盤面放大 ===== */
+/* ===== 平板（圓桌畫布）：暫停／結束放在盤面內、數字正下方，大按鈕；桌次模式座位貼齊四邊、盤面放大 ===== */
 @media (min-width: 701px) and (min-height: 521px), (min-width: 701px) and (orientation: portrait) {
-  .app:not([data-mode="idle"]) #dialControls {
-    position: absolute;
-    left: 240px;
-    top: 636px;
-    width: 480px;
+  .app:not([data-mode="idle"]) .dial-inner #dialControls {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    gap: 8px;
-    margin: 0;
-    z-index: 3;
+    gap: max(14px, 2.5cqw);
+    margin: 3cqh 0 0;
   }
   .app:not([data-mode="idle"]) #dialControls > [hidden],
   #focusListBtn, #nextSeatBtn, .dial-next-empty { display: none !important; }
-  .app:not([data-mode="idle"]) #dialControls .btn-pill {
-    height: 34px;
-    padding: 0 6px;
-    border: 0;
-    background: transparent;
-    color: var(--ink2);
-    font-size: 18px;
-    gap: 6px;
+  .app:not([data-mode="idle"]) .dial-inner #dialControls .btn-pill {
+    height: max(56px, 10cqh);
+    padding: 0 max(28px, 5cqw);
+    font-size: max(20px, 3.8cqh);
+    gap: 10px;
   }
-  .app[data-mode="over"] #dialControls .btn-dial-end { color: var(--over-text); background: transparent; padding: 0 6px; }
-  .app:not([data-mode="idle"]) #nextCircleBtn { margin: 0 auto; }
 
   .app:not([data-mode="idle"])[data-share-mode="table"] .dial-plate { left: 170px; top: 62px; width: 620px; height: 640px; }
-  .app:not([data-mode="idle"])[data-share-mode="table"] #dialControls { left: 170px; top: 708px; width: 620px; }
 }
